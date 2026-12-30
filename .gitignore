@@ -1,0 +1,17 @@
+# Dependencies and build output
+node_modules/
+dist/
+.vite/
+
+# Private guest data and raw files (never push to GitHub)
+raw-assets/
+*.xlsx
+*.xls
+*.csv
+*.pdf
+
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+.env
+.env.local

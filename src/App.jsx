@@ -1,0 +1,190 @@
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { weddingData } from "./data/weddingData";
+import { getGuestName } from "./utils/guest";
+import AmbientLayer from "./components/AmbientLayer";
+import WaxSealGate from "./components/WaxSealGate";
+import Header from "./components/Header";
+import HeroSection from "./components/HeroSection";
+import FormalInviteSection from "./components/FormalInviteSection";
+import ProgrammeSection from "./components/ProgrammeSection";
+import StorySection from "./components/StorySection";
+import GallerySection from "./components/GallerySection";
+import LotusLanternCanvas from "./components/LotusLanternCanvas";
+import VenueSection from "./components/VenueSection";
+import GiftSection from "./components/GiftSection";
+import ThankYouFooter from "./components/ThankYouFooter";
+import MusicToggle from "./components/MusicToggle";
+
+export default function App() {
+  const [lang, setLang] = useState("kh");
+  const [isOpened, setIsOpened] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [toast, setToast] = useState(null);
+  const audioRef = useRef(null);
+  const toastTimerRef = useRef(null);
+
+  const guestName = useMemo(() => getGuestName(lang), [lang]);
+
+  useEffect(() => {
+    document.documentElement.lang = lang === "kh" ? "km" : "en";
+  }, [lang]);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.style.setProperty("--color-primary-blue", weddingData.theme.primaryBlue);
+    root.style.setProperty("--color-light-tint", weddingData.theme.lightTint);
+    root.style.setProperty("--color-midnight-navy", weddingData.theme.midnightNavy);
+    root.style.setProperty("--color-champagne-gold", weddingData.theme.champagneGold);
+    root.style.setProperty("--color-pearl-white", weddingData.theme.pearlWhite);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = isOpened ? "" : "hidden";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isOpened]);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    const handlePlay = () => setIsPlaying(true);
+    const handlePause = () => setIsPlaying(false);
+    const handleEnded = () => setIsPlaying(false);
+
+    audio.addEventListener("play", handlePlay);
+    audio.addEventListener("pause", handlePause);
+    audio.addEventListener("ended", handleEnded);
+
+    return () => {
+      audio.removeEventListener("play", handlePlay);
+      audio.removeEventListener("pause", handlePause);
+      audio.removeEventListener("ended", handleEnded);
+    };
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+    };
+  }, []);
+
+  const showToast = useCallback((message) => {
+    setToast(message);
+    if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = window.setTimeout(() => {
+      setToast(null);
+    }, 2800);
+  }, []);
+
+  /**
+   * Gold wax seal click handler:
+   * Calls audio.play() synchronously with zero setTimeout delay so playback
+   * works reliably on iOS Safari, Android Chrome, Telegram, and Messenger.
+   */
+  const handleOpenInvitation = () => {
+    const audio = audioRef.current;
+    if (audio) {
+      audio.volume = 0.38;
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => setIsPlaying(true))
+          .catch(() => setIsPlaying(false));
+      }
+    }
+    setIsOpened(true);
+  };
+
+  const handleToggleMusic = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (audio.paused) {
+      audio.volume = 0.38;
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => setIsPlaying(true))
+          .catch(() => {
+            setIsPlaying(false);
+            showToast(
+              lang === "kh"
+                ? "មិនអាចចាក់ភ្លេងបានទេនៅលើកម្មវិធីរុករកនេះ"
+                : "Audio playback was blocked by this browser"
+            );
+          });
+      }
+    } else {
+      audio.pause();
+      setIsPlaying(false);
+    }
+  };
+
+  return (
+    <div className="min-h-[100dvh] outer-canvas text-[#1E2E4F] relative">
+      {/* Background audio with preload="none" for fast initial load */}
+      <audio
+        ref={audioRef}
+        src={weddingData.media.bgmAudio}
+        loop
+        preload="none"
+        playsInline
+      />
+
+      {/* Split-curtain double-door opening cover */}
+      <WaxSealGate
+        isOpen={isOpened}
+        lang={lang}
+        onToggleLang={setLang}
+        guestName={guestName}
+        onOpen={handleOpenInvitation}
+      />
+
+      {/* Viewport-anchored ambient botanical vines, lower corner sprays & drifting petals */}
+      <AmbientLayer active={isOpened} />
+
+      {/* Centered framed editorial column on desktop, full-bleed on mobile */}
+      <div className="relative z-10 w-full max-w-[760px] mx-auto bg-[#FAFBFD] shadow-[0_0_80px_rgba(8,14,28,0.55)] md:border-x md:border-[#C9A96E]/35">
+        <Header lang={lang} onToggleLang={setLang} visible={isOpened} />
+
+        <main aria-hidden={!isOpened}>
+          <HeroSection lang={lang} />
+          <FormalInviteSection lang={lang} guestName={guestName} />
+          <ProgrammeSection lang={lang} />
+          <StorySection lang={lang} />
+          <GallerySection lang={lang} />
+          <LotusLanternCanvas lang={lang} />
+          <VenueSection lang={lang} onNotify={showToast} />
+          <GiftSection lang={lang} onNotify={showToast} />
+        </main>
+
+        <ThankYouFooter lang={lang} onNotify={showToast} ariaHidden={!isOpened} />
+      </div>
+
+      {/* Floating bottom-right play / mute toggle */}
+      <MusicToggle
+        isPlaying={isPlaying}
+        onToggle={handleToggleMusic}
+        lang={lang}
+        visible={isOpened}
+      />
+
+      {/* Toast Notification */}
+      {toast && (
+        <div
+          role="status"
+          aria-live="polite"
+          style={{
+            bottom: "max(4.6rem, calc(env(safe-area-inset-bottom) + 3.8rem))",
+          }}
+          className="fixed left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#1E2E4F]/95 text-[#FAFBFD] border border-[#C9A96E]/65 text-xs sm:text-[0.82rem] shadow-card max-w-[90vw] text-center animate-fade-up pointer-events-none"
+        >
+          <span className={lang === "kh" ? "font-kh-body" : "font-en-body"}>
+            {toast}
+          </span>
+        </div>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Sopheak and SierLik Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:sopheak-sierlik-wedding-20270118@github.io
+DTSTAMP:20261230T090000Z
+DTSTART:20270118T103000Z
+DTEND:20270118T143000Z
+SUMMARY:Wedding Reception: Sopheak & SierLik (ឃឹម សុភ័ក្ត្រ & តាន់ សៀលិ)
+DESCRIPTION:Cordially inviting you to the wedding dinner reception of Khim Sopheak and Tan SierLik at Vimeanchey Eang Oay, Koh Kong Province. Contacts: 096 55 77 200 / 097 66 55 166 / 016 25 27 28.
+LOCATION:Vimeanchey Eang Oay, Village 3, Sangkat Smach Meanchey, Khemarak Phoumin City, Koh Kong Province
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

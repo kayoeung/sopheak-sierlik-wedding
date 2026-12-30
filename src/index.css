@@ -1,0 +1,448 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary-blue: #b3c7f9;
+  --color-light-tint: #eef3fe;
+  --color-midnight-navy: #1e2e4f;
+  --color-champagne-gold: #c9a96e;
+  --color-pearl-white: #fafbfd;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-midnight-navy);
+    color: var(--color-midnight-navy);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: "Kantumruy Pro", "Plus Jakarta Sans", sans-serif;
+    line-height: 1.75;
+    background-color: var(--color-midnight-navy);
+    color: var(--color-midnight-navy);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  html[lang="en"] body {
+    font-family: "Plus Jakarta Sans", "Kantumruy Pro", sans-serif;
+    line-height: 1.68;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+  }
+}
+
+/* Khmer and English typographic harmony */
+.font-kh-display {
+  font-family: "Moul", "Cormorant Garamond", serif;
+  line-height: 1.75;
+  font-weight: 400;
+}
+
+.font-kh-body {
+  font-family: "Kantumruy Pro", "Plus Jakarta Sans", sans-serif;
+  line-height: 1.75;
+}
+
+.font-en-display {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-en-body {
+  font-family: "Plus Jakarta Sans", "Kantumruy Pro", sans-serif;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Textured Luxury Stationery Surfaces (zero external images, ultra-fast)     */
+/* -------------------------------------------------------------------------- */
+
+/* Outer desktop letterbox silk backdrop inspired by 2neak.com's framed column */
+.outer-canvas {
+  background-color: #16223b;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(179, 199, 249, 0.2), transparent 42%),
+    radial-gradient(circle at 82% 88%, rgba(201, 169, 110, 0.14), transparent 45%),
+    linear-gradient(160deg, #15213a 0%, #1e2e4f 50%, #16223b 100%);
+}
+
+/* Pearl White silk-cotton paper texture */
+.paper-pearl {
+  background-color: var(--color-pearl-white);
+  background-image:
+    radial-gradient(circle at 10% 18%, rgba(179, 199, 249, 0.22), transparent 44%),
+    radial-gradient(circle at 92% 76%, rgba(201, 169, 110, 0.12), transparent 46%),
+    radial-gradient(rgba(30, 46, 79, 0.032) 0.7px, transparent 0.7px),
+    radial-gradient(rgba(201, 169, 110, 0.08) 0.65px, transparent 0.65px);
+  background-size: 100% 100%, 100% 100%, 22px 22px, 34px 34px;
+  background-position: 0 0, 0 0, 0 0, 11px 11px;
+}
+
+/* Ice Mist Blue watercolor linen texture */
+.paper-mist {
+  background-color: var(--color-light-tint);
+  background-image:
+    radial-gradient(circle at 14% 22%, rgba(179, 199, 249, 0.36), transparent 48%),
+    radial-gradient(circle at 88% 14%, rgba(250, 251, 253, 0.78), transparent 42%),
+    radial-gradient(circle at 52% 90%, rgba(201, 169, 110, 0.14), transparent 46%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.18) 0px,
+      rgba(255, 255, 255, 0.18) 1px,
+      transparent 1px,
+      transparent 6px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(179, 199, 249, 0.11) 0px,
+      rgba(179, 199, 249, 0.11) 1px,
+      transparent 1px,
+      transparent 8px
+    );
+}
+
+/* Deep Midnight Navy velvet & moonlight silk texture */
+.paper-navy {
+  background-color: var(--color-midnight-navy);
+  background-image:
+    radial-gradient(circle at 50% 8%, rgba(179, 199, 249, 0.24), transparent 46%),
+    radial-gradient(circle at 12% 82%, rgba(201, 169, 110, 0.14), transparent 42%),
+    radial-gradient(circle at 88% 72%, rgba(179, 199, 249, 0.15), transparent 44%),
+    radial-gradient(rgba(238, 243, 254, 0.055) 0.75px, transparent 0.75px),
+    linear-gradient(180deg, #1b2a48 0%, #1e2e4f 52%, #182641 100%);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px, 100% 100%;
+}
+
+/* Soft periwinkle watercolor wash for hero photo backdrop */
+.hero-backdrop {
+  background-color: #182540;
+  background-image:
+    radial-gradient(ellipse at 50% 16%, rgba(179, 199, 249, 0.48), transparent 56%),
+    radial-gradient(ellipse at 18% 78%, rgba(201, 169, 110, 0.22), transparent 50%),
+    radial-gradient(ellipse at 82% 80%, rgba(179, 199, 249, 0.26), transparent 52%),
+    linear-gradient(180deg, #192642 0%, #243963 45%, #1e2e4f 100%);
+}
+
+/* Embossed stationery card */
+.stationery-card {
+  position: relative;
+  background: linear-gradient(180deg, #ffffff 0%, #fafbfd 100%);
+  border: 1px solid rgba(179, 199, 249, 0.65);
+  box-shadow: 0 20px 55px -26px rgba(30, 46, 79, 0.22);
+}
+
+.stationery-card::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(201, 169, 110, 0.42);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Scalloped beaded oval / arch hero bezel */
+.hero-bezel {
+  position: relative;
+  border-radius: 999px 999px 32px 32px;
+  padding: 9px;
+  background: linear-gradient(
+    160deg,
+    rgba(250, 251, 253, 0.96) 0%,
+    rgba(238, 243, 254, 0.94) 48%,
+    rgba(201, 169, 110, 0.68) 100%
+  );
+  box-shadow:
+    0 24px 60px -18px rgba(13, 22, 41, 0.58),
+    0 0 0 1px rgba(201, 169, 110, 0.72),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+}
+
+.hero-bezel::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 999px 999px 38px 38px;
+  border: 1.5px dashed rgba(201, 169, 110, 0.58);
+  pointer-events: none;
+}
+
+/* Brushed metallic gold foil shimmer title */
+.foil-gold-text {
+  background: linear-gradient(
+    110deg,
+    #b68d46 0%,
+    #e9d39d 32%,
+    #faf3df 50%,
+    #c9a96e 70%,
+    #a87f3b 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Metallic silver-periwinkle title on dark cover */
+.foil-pearl-text {
+  background: linear-gradient(
+    110deg,
+    #d6e2fc 0%,
+    #ffffff 38%,
+    #eef3fe 55%,
+    #b3c7f9 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Gold metallic wax seal surface */
+.wax-seal-btn {
+  background: radial-gradient(
+    circle at 32% 28%,
+    #f6e5be 0%,
+    #dec289 34%,
+    #c9a96e 60%,
+    #a78242 88%,
+    #88662e 100%
+  );
+  box-shadow:
+    0 18px 40px -10px rgba(8, 14, 28, 0.55),
+    0 4px 12px rgba(201, 169, 110, 0.35),
+    inset 0 2px 6px rgba(255, 249, 230, 0.78),
+    inset 0 -5px 12px rgba(102, 70, 22, 0.45);
+}
+
+.wax-seal-btn:active {
+  transform: scale(0.95);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Split-Curtain Double-Door Entrance Gate (inspired by 2neak.com)            */
+/* -------------------------------------------------------------------------- */
+.split-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  transition: visibility 1.05s ease;
+}
+
+.split-gate.is-opened {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.gate-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  transition:
+    transform 1.05s cubic-bezier(0.7, 0.02, 0.22, 1),
+    opacity 0.9s ease;
+  will-change: transform, opacity;
+}
+
+.gate-door-left {
+  left: 0;
+  background-color: #16233d;
+  background-image:
+    radial-gradient(circle at 100% 42%, rgba(179, 199, 249, 0.32), transparent 60%),
+    radial-gradient(circle at 20% 18%, rgba(201, 169, 110, 0.16), transparent 50%),
+    linear-gradient(180deg, #131f37 0%, #1e2e4f 52%, #131e35 100%);
+  border-right: 1px solid rgba(201, 169, 110, 0.45);
+  box-shadow: inset -18px 0 40px rgba(8, 14, 28, 0.38);
+}
+
+.gate-door-right {
+  right: 0;
+  background-color: #16233d;
+  background-image:
+    radial-gradient(circle at 0% 42%, rgba(179, 199, 249, 0.32), transparent 60%),
+    radial-gradient(circle at 80% 18%, rgba(201, 169, 110, 0.16), transparent 50%),
+    linear-gradient(180deg, #131f37 0%, #1e2e4f 52%, #131e35 100%);
+  border-left: 1px solid rgba(201, 169, 110, 0.45);
+  box-shadow: inset 18px 0 40px rgba(8, 14, 28, 0.38);
+}
+
+.split-gate.is-opened .gate-door-left {
+  transform: translate3d(-102%, 0, 0);
+  opacity: 0.92;
+}
+
+.split-gate.is-opened .gate-door-right {
+  transform: translate3d(102%, 0, 0);
+  opacity: 0.92;
+}
+
+.gate-content {
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.split-gate.is-opened .gate-content {
+  opacity: 0;
+  transform: scale(0.94);
+  pointer-events: none;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Ambient Floating Periwinkle Petals & Champagne Gold Bokeh Motes            */
+/* -------------------------------------------------------------------------- */
+@keyframes petalDrift {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg) scale(0.9);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--petal-opacity, 0.55);
+  }
+  50% {
+    transform: translate3d(var(--drift-x, 28px), 48vh, 0) rotate(145deg) scale(1);
+    opacity: var(--petal-opacity, 0.55);
+  }
+  88% {
+    opacity: var(--petal-opacity, 0.55);
+  }
+  100% {
+    transform: translate3d(calc(var(--drift-x, 28px) * -0.5), 108vh, 0) rotate(310deg) scale(0.82);
+    opacity: 0;
+  }
+}
+
+@keyframes moteFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.75);
+    opacity: 0;
+  }
+  25% {
+    opacity: var(--mote-opacity, 0.72);
+  }
+  55% {
+    transform: translate3d(var(--mote-dx, 14px), -44px, 0) scale(1.1);
+    opacity: var(--mote-opacity, 0.72);
+  }
+  100% {
+    transform: translate3d(calc(var(--mote-dx, 14px) * -0.6), -96px, 0) scale(0.7);
+    opacity: 0;
+  }
+}
+
+.ambient-petal {
+  position: absolute;
+  top: -6vh;
+  border-radius: 65% 25% 70% 30% / 55% 65% 35% 45%;
+  animation-name: petalDrift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.ambient-mote {
+  position: absolute;
+  border-radius: 9999px;
+  animation-name: moteFloat;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Calm Entrance & Scroll-Reveal (fade + rise + soft blur settle)             */
+/* -------------------------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.985);
+  filter: blur(3px);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0px);
+}
+
+/* Stagger helpers for inner items once parent is visible */
+.reveal.is-visible .stagger-1 {
+  animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+.reveal.is-visible .stagger-2 {
+  animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+.reveal.is-visible .stagger-3 {
+  animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 280ms both;
+}
+
+/* Hide scrollbars cleanly */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Safe area helpers */
+.safe-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.safe-top {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+
+  .reveal.is-visible .stagger-1,
+  .reveal.is-visible .stagger-2,
+  .reveal.is-visible .stagger-3,
+  .ambient-petal,
+  .ambient-mote,
+  .animate-float-slow,
+  .animate-sway-slow,
+  .animate-sway-reverse,
+  .animate-heart-beat,
+  .animate-seal-pulse,
+  .animate-shimmer,
+  .animate-equalize,
+  .animate-bounce-soft,
+  .animate-fade-in,
+  .animate-fade-up {
+    animation: none !important;
+  }
+
+  .gate-door {
+    transition: opacity 0.3s ease;
+    transform: none !important;
+  }
+
+  .split-gate.is-opened .gate-door-left,
+  .split-gate.is-opened .gate-door-right {
+    transform: none !important;
+    opacity: 0;
+  }
+}
