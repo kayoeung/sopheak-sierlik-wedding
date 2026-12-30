@@ -18,7 +18,7 @@ export const weddingData = {
       nameEn: "Sopheak",
       fullNameEn: "Khim Sopheak",
       fatherKh: "លោក ឃឹម ខេន",
-      motherKh: "លោកស្រី ជុស ផាន",
+      motherKh: "លោកស្រី ដុស ផាន",
       fatherEn: "Mr. Khim Khen",
       motherEn: "Mrs. Dos Phan",
     },
@@ -28,10 +28,10 @@ export const weddingData = {
       nameEn: "SierLik",
       fullNameEn: "Tan SierLik",
       fatherKh: "លោក តាន់ គង់",
-      motherKh: "លោកស្រី ផៃ មួយ",
+      motherKh: "លោកស្រី ផៃ វួយ",
       // TODO: Verify preferred English spelling of Bride's parents
       fatherEn: "Mr. Tan Kong",
-      motherEn: "Mrs. Phai Mouy",
+      motherEn: "Mrs. Phay Vouy",
     },
   },
 
