@@ -26,7 +26,7 @@ export const weddingData = {
       nameKh: "តាន់ សៀលិ",
       shortKh: "សៀលិ",
       nameEn: "SierLik",
-      fullNameEn: "Tan SierLik",
+      fullNameEn: "Tann SierLik",
       fatherKh: "លោក តាន់ គង់",
       motherKh: "លោកស្រី ផៃ វួយ",
       // TODO: Verify preferred English spelling of Bride's parents
