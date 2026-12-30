@@ -18,7 +18,7 @@ export default function ProgrammeSection({ lang }) {
   return (
     <section
       id="programme"
-      className="paper-navy text-[#FAFBFD] relative overflow-hidden"
+      className="paper-periwinkle text-[#1E2E4F] relative overflow-hidden"
     >
       {/* Lace transition directly from Pearl White Formal Invitation band */}
       <ScallopedLaceDivider fill="#FAFBFD" laceColor="#C9A96E" flip />
@@ -42,13 +42,16 @@ export default function ProgrammeSection({ lang }) {
               : "Celebrated at Vimeanchey Eang Oay, Koh Kong"
           }
           lang={lang}
-          light
         />
 
         {/* Day filter pill tabs */}
         <div className="mt-5 mb-6 flex justify-center">
           <div
-            className="inline-flex flex-wrap justify-center gap-1 p-1 rounded-full bg-[#13203A]/85 border border-[#C9A96E]/45 shadow-soft"
+            style={{
+              backgroundColor: "#FAFBFD",
+              backgroundImage: "linear-gradient(180deg, #FFFFFF 0%, #FAFBFD 100%)",
+            }}
+            className="inline-flex flex-wrap justify-center gap-1 p-1 rounded-full border border-[#C9A96E]/55 shadow-soft"
             role="tablist"
             aria-label={
               lang === "kh" ? "ជ្រើសរើសថ្ងៃកម្មវិធី" : "Filter schedule by day"
@@ -67,8 +70,8 @@ export default function ProgrammeSection({ lang }) {
                     lang === "kh" ? "font-kh-body" : "font-en-body"
                   } ${
                     selected
-                      ? "bg-[#C9A96E] text-[#1E2E4F] shadow-sm font-semibold"
-                      : "text-[#EEF3FE]/80 hover:text-[#FAFBFD]"
+                      ? "bg-[#1E2E4F] text-[#FAFBFD] shadow-sm font-semibold"
+                      : "text-[#1E2E4F]/80 hover:text-[#1E2E4F] hover:bg-[#EEF3FE]"
                   }`}
                 >
                   {lang === "kh" ? tab.labelKh : tab.labelEn}
@@ -78,17 +81,23 @@ export default function ProgrammeSection({ lang }) {
           </div>
         </div>
 
-        {/* Centered vertical spine timeline inspired by reference schedule */}
+        {/* Centered vertical spine timeline inside crisp Pearl White card */}
         <div className="space-y-5">
           {daysToShow.map((day) => (
             <article
               key={day.dayKey}
-              className="rounded-[24px] bg-[#13203A]/65 backdrop-blur-sm border border-[#C9A96E]/40 overflow-hidden shadow-card animate-fade-up"
+              className="stationery-card rounded-[24px] overflow-hidden animate-fade-up"
             >
               {/* Day ribbon header */}
-              <div className="px-4 py-3 border-b border-[#C9A96E]/35 text-center bg-[#182847]/80">
+              <div
+                style={{
+                  backgroundColor: "#EEF3FE",
+                  backgroundImage: "linear-gradient(180deg, #EEF3FE 0%, #E1EBFD 100%)",
+                }}
+                className="px-4 py-3 border-b border-[#C9A96E]/40 text-center"
+              >
                 <p
-                  className={`text-[#FAFBFD] font-medium ${
+                  className={`text-[#1E2E4F] font-semibold ${
                     lang === "kh"
                       ? "font-kh-body text-xs sm:text-[0.92rem]"
                       : "font-en-display text-lg sm:text-[1.32rem] tracking-wide"
@@ -102,12 +111,12 @@ export default function ProgrammeSection({ lang }) {
                 <ol className="relative">
                   {/* Mobile left spine */}
                   <span
-                    className="sm:hidden absolute left-[0.55rem] top-2 bottom-2 w-px bg-gradient-to-b from-transparent via-[#C9A96E]/75 to-transparent"
+                    className="sm:hidden absolute left-[0.55rem] top-2 bottom-2 w-px bg-gradient-to-b from-transparent via-[#C9A96E] to-transparent"
                     aria-hidden="true"
                   />
-                  {/* Desktop/tablet centered spine (shares exact coordinate space with li grid) */}
+                  {/* Desktop/tablet centered spine */}
                   <span
-                    className="hidden sm:block absolute left-[40%] top-2 bottom-2 w-px bg-gradient-to-b from-transparent via-[#C9A96E]/80 to-transparent"
+                    className="hidden sm:block absolute left-[40%] top-2 bottom-2 w-px bg-gradient-to-b from-transparent via-[#C9A96E] to-transparent"
                     aria-hidden="true"
                   />
 
@@ -121,31 +130,28 @@ export default function ProgrammeSection({ lang }) {
                           idx === day.items.length - 1 ? "" : "pb-3"
                         }`}
                       >
-                        {/* Mobile hollow node dot */}
                         <span
                           className={`sm:hidden absolute left-[calc(0.55rem-5.5px)] top-[0.42rem] w-3 h-3 rounded-full border-2 ${
                             isReception
                               ? "border-[#C9A96E] bg-[#C9A96E] ring-4 ring-[#C9A96E]/25"
-                              : "border-[#C9A96E] bg-[#1E2E4F]"
+                              : "border-[#C9A96E] bg-[#FAFBFD]"
                           }`}
                           aria-hidden="true"
                         />
 
-                        {/* Desktop centered hollow ring */}
                         <span
                           className={`hidden sm:block absolute left-[calc(40%-5.5px)] top-[0.42rem] w-3 h-3 rounded-full border-2 ${
                             isReception
                               ? "border-[#C9A96E] bg-[#C9A96E] ring-4 ring-[#C9A96E]/25"
-                              : "border-[#C9A96E] bg-[#1E2E4F]"
+                              : "border-[#C9A96E] bg-[#FAFBFD]"
                           }`}
                           aria-hidden="true"
                         />
 
-                        {/* Time column */}
                         <div className="pl-7 sm:pl-0 sm:pr-5 sm:text-right">
                           <span
                             className={`inline-flex items-center gap-1.5 text-[0.78rem] sm:text-[0.84rem] font-semibold ${
-                              isReception ? "text-[#E9D39D]" : "text-[#B3C7F9]"
+                              isReception ? "text-[#8A6B32]" : "text-[#1E2E4F]"
                             } ${lang === "kh" ? "font-kh-body" : "font-en-body"}`}
                           >
                             <Clock className="w-3 h-3 text-[#C9A96E] shrink-0 sm:hidden" />
@@ -153,17 +159,16 @@ export default function ProgrammeSection({ lang }) {
                           </span>
                         </div>
 
-                        {/* Event description column */}
                         <div className="pl-7 sm:pl-5">
                           <div
                             className={`rounded-xl transition-colors ${
                               isReception
-                                ? "px-3 py-1.5 bg-[#C9A96E]/15 border border-[#C9A96E]/55"
+                                ? "px-3 py-1.5 mist-glass-card border border-[#C9A96E]/65"
                                 : ""
                             }`}
                           >
                             <p
-                              className={`text-[0.84rem] sm:text-[0.9rem] text-[#FAFBFD] leading-[1.6] ${
+                              className={`text-[0.84rem] sm:text-[0.9rem] text-[#1E2E4F] leading-[1.6] ${
                                 lang === "kh" ? "font-kh-body" : "font-en-body"
                               } ${isReception ? "font-semibold" : ""}`}
                             >

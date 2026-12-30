@@ -145,7 +145,7 @@ export default function App() {
       <AmbientLayer active={isOpened} />
 
       {/* Centered framed editorial column on desktop, full-bleed on mobile */}
-      <div className="relative z-10 w-full max-w-[760px] mx-auto bg-[#FAFBFD] shadow-[0_0_80px_rgba(8,14,28,0.55)] md:border-x md:border-[#C9A96E]/35">
+      <div className="column-shell relative z-10 w-full max-w-[760px] mx-auto shadow-[0_0_60px_rgba(30,46,79,0.14)] md:border-x md:border-[#C9A96E]/40">
         <Header lang={lang} onToggleLang={setLang} visible={isOpened} />
 
         <main aria-hidden={!isOpened}>

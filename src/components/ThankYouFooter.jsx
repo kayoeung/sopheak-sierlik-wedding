@@ -69,16 +69,16 @@ export default function ThankYouFooter({ lang, onNotify, ariaHidden = false }) {
     <footer
       id="thank-you"
       aria-hidden={ariaHidden}
-      className="paper-navy text-[#FAFBFD] pt-4 pb-16 sm:pb-20 relative overflow-hidden"
+      className="paper-periwinkle text-[#1E2E4F] pt-4 pb-16 sm:pb-20 relative overflow-hidden"
     >
-      {/* Crisp 1px ivory/periwinkle hairline rule echoing reference footer */}
+      {/* Crisp 1px gold/navy hairline rule */}
       <div className="max-w-xl mx-auto px-6 mb-7" aria-hidden="true">
-        <div className="h-px w-full bg-gradient-to-r from-transparent via-[#EEF3FE]/45 to-transparent" />
+        <div className="h-px w-full bg-gradient-to-r from-transparent via-[#C9A96E]/70 to-transparent" />
       </div>
 
       <ButterflyMotif
-        className="w-10 h-8 absolute top-14 right-6 sm:right-14 opacity-50 animate-float-slow pointer-events-none"
-        color="#B3C7F9"
+        className="w-9 h-7 absolute top-14 right-5 sm:right-14 opacity-55 animate-float-slow pointer-events-none"
+        color="#C9A96E"
       />
 
       <div
@@ -91,12 +91,11 @@ export default function ThankYouFooter({ lang, onNotify, ariaHidden = false }) {
           eyebrow={lang === "kh" ? "WITH LOVE & GRATITUDE" : "Thank You"}
           title={lang === "kh" ? thankYou.titleKh : thankYou.titleEn}
           lang={lang}
-          light
         />
 
-        <div className="mt-5 rounded-[26px] bg-[#13203A]/72 backdrop-blur-sm border border-[#C9A96E]/45 px-4 py-5 sm:px-8 sm:py-7 text-center shadow-card">
+        <div className="stationery-card mt-5 rounded-[26px] px-4 py-5 sm:px-8 sm:py-7 text-center">
           <p
-            className={`text-[0.84rem] sm:text-[0.92rem] text-[#EEF3FE]/95 max-w-2xl mx-auto ${
+            className={`text-[0.84rem] sm:text-[0.92rem] text-[#1E2E4F]/90 max-w-2xl mx-auto ${
               lang === "kh" ? "font-kh-body leading-[1.85]" : "font-en-body leading-relaxed"
             }`}
           >
@@ -107,7 +106,7 @@ export default function ThankYouFooter({ lang, onNotify, ariaHidden = false }) {
 
           {/* Host Contacts (tap-to-call) */}
           <p
-            className={`text-xs uppercase tracking-[0.22em] text-[#C9A96E] font-medium mb-3 ${
+            className={`text-xs uppercase tracking-[0.22em] text-[#8A6B32] font-semibold mb-3 ${
               lang === "kh" ? "font-kh-body tracking-wide text-[0.82rem]" : "font-en-body"
             }`}
           >
@@ -119,15 +118,15 @@ export default function ThankYouFooter({ lang, onNotify, ariaHidden = false }) {
               <a
                 key={contact.tel}
                 href={`tel:${contact.tel}`}
-                className="flex items-center justify-center sm:flex-col gap-2 sm:gap-0.5 px-3.5 py-2.5 rounded-2xl bg-[#FAFBFD]/10 hover:bg-[#FAFBFD]/15 border border-[#B3C7F9]/40 text-[#FAFBFD] transition-all active:scale-[0.98]"
+                className="mist-glass-card flex items-center justify-center sm:flex-col gap-2 sm:gap-0.5 px-3.5 py-2.5 rounded-2xl border border-[#B3C7F9] hover:border-[#C9A96E] text-[#1E2E4F] transition-all active:scale-[0.98]"
               >
-                <span className="inline-flex items-center gap-1.5 text-xs text-[#B3C7F9]">
-                  <Phone className="w-3.5 h-3.5 text-[#C9A96E]" />
+                <span className="inline-flex items-center gap-1.5 text-xs text-[#1E2E4F]/75">
+                  <Phone className="w-3.5 h-3.5 text-[#8A6B32]" />
                   <span className={lang === "kh" ? "font-kh-body" : "font-en-body"}>
                     {lang === "kh" ? contact.labelKh : contact.labelEn}
                   </span>
                 </span>
-                <span className="font-en-body font-semibold text-sm tabular-nums tracking-wide text-[#FAFBFD]">
+                <span className="font-en-body font-semibold text-sm tabular-nums tracking-wide text-[#1E2E4F]">
                   {contact.display}
                 </span>
               </a>
@@ -138,34 +137,34 @@ export default function ThankYouFooter({ lang, onNotify, ariaHidden = false }) {
 
           {/* Quick Share Bar */}
           <p
-            className={`text-xs uppercase tracking-[0.22em] text-[#C9A96E] font-medium mb-3 ${
+            className={`text-xs uppercase tracking-[0.22em] text-[#8A6B32] font-semibold mb-3 ${
               lang === "kh" ? "font-kh-body tracking-wide text-[0.82rem]" : "font-en-body"
             }`}
           >
             {lang === "kh" ? "ចែករំលែកលិខិតអញ្ជើញ" : "Share Invitation"}
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-2.5">
+          <div className="flex flex-wrap items-center justify-center gap-2">
             <a
               href={telegramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#C9A96E] hover:bg-[#d8bc85] text-[#1E2E4F] text-xs font-semibold transition-colors ${
+              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#1E2E4F] hover:bg-[#263A63] text-[#FAFBFD] text-xs font-semibold transition-colors ${
                 lang === "kh" ? "font-kh-body" : "font-en-body"
               }`}
             >
-              <Send className="w-3.5 h-3.5" />
+              <Send className="w-3.5 h-3.5 text-[#C9A96E]" />
               <span>Telegram</span>
             </a>
 
             <button
               type="button"
               onClick={handleMessengerShare}
-              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#FAFBFD]/10 hover:bg-[#FAFBFD]/20 border border-[#B3C7F9]/45 text-[#FAFBFD] text-xs font-semibold transition-colors ${
+              className={`mist-glass-card inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#B3C7F9] hover:border-[#C9A96E] text-[#1E2E4F] text-xs font-semibold transition-colors ${
                 lang === "kh" ? "font-kh-body" : "font-en-body"
               }`}
             >
-              <MessageCircle className="w-3.5 h-3.5 text-[#B3C7F9]" />
+              <MessageCircle className="w-3.5 h-3.5 text-[#1E2E4F]" />
               <span>Messenger</span>
             </button>
 
@@ -173,18 +172,18 @@ export default function ThankYouFooter({ lang, onNotify, ariaHidden = false }) {
               href={facebookUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#FAFBFD]/10 hover:bg-[#FAFBFD]/20 border border-[#B3C7F9]/45 text-[#FAFBFD] text-xs font-semibold transition-colors ${
+              className={`mist-glass-card inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#B3C7F9] hover:border-[#C9A96E] text-[#1E2E4F] text-xs font-semibold transition-colors ${
                 lang === "kh" ? "font-kh-body" : "font-en-body"
               }`}
             >
-              <Share2 className="w-3.5 h-3.5 text-[#B3C7F9]" />
+              <Share2 className="w-3.5 h-3.5 text-[#1E2E4F]" />
               <span>Facebook</span>
             </a>
 
             <button
               type="button"
               onClick={handleCopy}
-              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#FAFBFD] hover:bg-[#EEF3FE] text-[#1E2E4F] text-xs font-semibold transition-colors ${
+              className={`light-glass-card inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#C9A96E] text-[#1E2E4F] text-xs font-semibold transition-colors ${
                 lang === "kh" ? "font-kh-body" : "font-en-body"
               }`}
             >
@@ -206,14 +205,14 @@ export default function ThankYouFooter({ lang, onNotify, ariaHidden = false }) {
           </div>
         </div>
 
-        {/* Closing signature */}
+        {/* Closing signature in solid Midnight Navy & Champagne Gold */}
         <div className="mt-7 text-center">
-          <p className="foil-gold-text font-en-display text-2xl sm:text-[1.85rem] font-semibold tracking-[0.14em]">
+          <p className="font-en-display text-2xl sm:text-[1.85rem] font-semibold tracking-[0.14em] text-[#1E2E4F]">
             {couple.groom.nameEn}{" "}
-            <span className="italic font-normal">&amp;</span>{" "}
+            <span className="italic font-normal text-[#8A6B32]">&amp;</span>{" "}
             {couple.bride.nameEn}
           </p>
-          <p className="mt-1 text-xs tracking-[0.26em] text-[#B3C7F9]/75 font-en-body">
+          <p className="mt-1 text-xs tracking-[0.26em] text-[#1E2E4F]/75 font-en-body font-medium">
             {event.dateShort.replaceAll("-", " . ")} · KOH KONG, CAMBODIA
           </p>
         </div>

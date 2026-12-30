@@ -194,17 +194,17 @@ export default function FormalInviteSection({ lang, guestName }) {
             </div>
           </div>
 
-          {/* Reception details banner */}
-          <div className="mt-4 rounded-2xl paper-navy text-[#FAFBFD] px-4 py-4 sm:px-6 sm:py-5 shadow-soft border border-[#C9A96E]/50">
+          {/* Reception details banner (light Periwinkle tint matching palette) */}
+          <div className="mist-glass-card mt-4 rounded-2xl text-[#1E2E4F] px-4 py-4 sm:px-6 sm:py-5 shadow-soft border border-[#C9A96E]/65">
             <p
-              className={`text-[11px] uppercase tracking-[0.22em] text-[#C9A96E] font-medium mb-1.5 ${
+              className={`text-[11px] uppercase tracking-[0.22em] text-[#8A6B32] font-semibold mb-1.5 ${
                 lang === "kh" ? "font-kh-body tracking-wide text-xs" : "font-en-body"
               }`}
             >
               {lang === "kh" ? "កម្មវិធីពិសាភោជនាហារ" : "Wedding Dinner Reception"}
             </p>
             <p
-              className={`text-xs sm:text-[0.88rem] text-[#EEF3FE]/95 ${
+              className={`text-xs sm:text-[0.88rem] text-[#1E2E4F] ${
                 lang === "kh" ? "font-kh-body leading-[1.85]" : "font-en-body leading-relaxed"
               }`}
             >

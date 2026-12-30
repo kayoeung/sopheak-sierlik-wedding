@@ -53,13 +53,13 @@ export default function GiftSection({ lang, onNotify }) {
 
   return (
     <section id="gift" className="relative pt-9 sm:pt-12 overflow-hidden paper-mist">
-      {/* Semicircular Midnight Navy arch backdrop rising into Ice Mist section */}
+      {/* Semicircular Periwinkle Blue arch backdrop rising into Ice Mist section */}
       <div
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[74%] sm:h-[72%]"
         aria-hidden="true"
       >
         <div
-          className="w-[140%] sm:w-[116%] h-full -ml-[20%] sm:-ml-[8%] rounded-t-[100%] paper-navy border-t-2 border-[#C9A96E]/65 shadow-card"
+          className="w-[140%] sm:w-[116%] h-full -ml-[20%] sm:-ml-[8%] rounded-t-[100%] paper-periwinkle border-t-2 border-[#C9A96E]/70 shadow-soft"
         />
       </div>
 

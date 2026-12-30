@@ -13,11 +13,16 @@ export default function Header({ lang, onToggleLang, visible }) {
 
   return (
     <header
+      style={{
+        backgroundColor: "#FAFBFD",
+        backgroundImage:
+          "linear-gradient(180deg, rgba(250, 251, 253, 0.96) 0%, rgba(238, 243, 254, 0.96) 100%)",
+      }}
       className={`sticky top-0 z-30 safe-top transition-all duration-500 ${
         visible
           ? "opacity-100 translate-y-0"
           : "opacity-0 -translate-y-full pointer-events-none"
-      } bg-[#FAFBFD]/90 backdrop-blur-md border-b border-[#C9A96E]/35`}
+      } backdrop-blur-md border-b border-[#C9A96E]/40`}
     >
       <div className="px-3 sm:px-4 h-12 flex items-center justify-between gap-2">
         <button

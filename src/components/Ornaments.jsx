@@ -326,7 +326,8 @@ export function NotchedPlaque({
     <div
       className={`relative px-6 py-4 backdrop-blur-sm ${className}`}
       style={{
-        background: bg,
+        backgroundColor: isDark ? "#1E2E4F" : "#FAFBFD",
+        backgroundImage: bg,
         border: `1px solid ${borderColor}`,
         clipPath:
           "polygon(12px 0%, calc(100% - 12px) 0%, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0% calc(100% - 12px), 0% 12px)",

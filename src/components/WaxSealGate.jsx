@@ -9,12 +9,11 @@ import {
 } from "./Ornaments";
 
 const COVER_MOTES = [
-  { left: "14%", top: "24%", size: 4, duration: "6.5s", delay: "0s", dx: "16px", opacity: 0.72 },
-  { left: "26%", top: "62%", size: 3.5, duration: "7.8s", delay: "1.4s", dx: "-14px", opacity: 0.6 },
-  { left: "42%", top: "38%", size: 3, duration: "8.4s", delay: "2.6s", dx: "12px", opacity: 0.52 },
-  { left: "62%", top: "28%", size: 4.5, duration: "7s", delay: "0.8s", dx: "-18px", opacity: 0.7 },
-  { left: "78%", top: "58%", size: 3.5, duration: "8.8s", delay: "3.1s", dx: "14px", opacity: 0.64 },
-  { left: "86%", top: "22%", size: 4, duration: "6.9s", delay: "1.9s", dx: "-12px", opacity: 0.68 },
+  { left: "14%", top: "24%", size: 4, duration: "6.5s", delay: "0s", dx: "16px", opacity: 0.65 },
+  { left: "26%", top: "62%", size: 3.5, duration: "7.8s", delay: "1.4s", dx: "-14px", opacity: 0.55 },
+  { left: "62%", top: "28%", size: 4.5, duration: "7s", delay: "0.8s", dx: "-18px", opacity: 0.6 },
+  { left: "78%", top: "58%", size: 3.5, duration: "8.8s", delay: "3.1s", dx: "14px", opacity: 0.58 },
+  { left: "86%", top: "22%", size: 4, duration: "6.9s", delay: "1.9s", dx: "-12px", opacity: 0.56 },
 ];
 
 export default function WaxSealGate({
@@ -39,34 +38,30 @@ export default function WaxSealGate({
           : "Wedding Invitation Cover"
       }
     >
-      {/* Split-curtain double doors */}
+      {/* Light-mode Periwinkle Blue -> Ice Mist split-curtain double doors */}
       <div className="gate-door gate-door-left" aria-hidden="true">
-        <div
-          className="absolute inset-y-8 left-4 right-3 border border-[#C9A96E]/25 rounded-l-3xl pointer-events-none hidden sm:block"
-        />
+        <div className="absolute inset-y-8 left-4 right-3 border border-[#C9A96E]/35 rounded-l-3xl pointer-events-none hidden sm:block" />
       </div>
       <div className="gate-door gate-door-right" aria-hidden="true">
-        <div
-          className="absolute inset-y-8 right-4 left-3 border border-[#C9A96E]/25 rounded-r-3xl pointer-events-none hidden sm:block"
-        />
+        <div className="absolute inset-y-8 right-4 left-3 border border-[#C9A96E]/35 rounded-r-3xl pointer-events-none hidden sm:block" />
       </div>
 
-      {/* Centered moonlight radial halo & drifting gold dust motes */}
-      <div className="gate-content absolute inset-0 overflow-y-auto flex items-center justify-center px-4 py-12">
+      {/* Scrollable centered cover content with extra top clearance for mobile */}
+      <div className="gate-content absolute inset-0 overflow-y-auto flex items-start sm:items-center justify-center px-4 pt-24 sm:pt-28 pb-12">
         <div
           className="fixed inset-0 pointer-events-none"
           style={{
-            background:
-              "radial-gradient(ellipse at 50% 34%, rgba(179,199,249,0.22), transparent 58%)",
+            backgroundImage:
+              "radial-gradient(ellipse at 50% 34%, rgba(250,251,253,0.68), transparent 60%)",
           }}
           aria-hidden="true"
         />
 
-        {/* Hanging translucent periwinkle & gold vines along cover top */}
-        <div className="fixed top-0 inset-x-0 flex justify-between pointer-events-none opacity-80 max-w-3xl mx-auto">
-          <HangingVineGarland className="w-1/2 min-w-[200px] h-24 sm:h-32 origin-top animate-sway-slow" />
+        {/* Slim hanging vines anchored cleanly along top edge */}
+        <div className="fixed top-0 inset-x-0 flex justify-between pointer-events-none opacity-60 max-w-3xl mx-auto">
+          <HangingVineGarland className="w-[46%] min-w-[155px] h-14 sm:h-20 origin-top animate-sway-slow" />
           <HangingVineGarland
-            className="w-1/2 min-w-[200px] h-24 sm:h-32 origin-top animate-sway-reverse"
+            className="w-[46%] min-w-[155px] h-14 sm:h-20 origin-top animate-sway-reverse"
             flip
           />
         </div>
@@ -82,9 +77,10 @@ export default function WaxSealGate({
                 top: mote.top,
                 width: `${mote.size}px`,
                 height: `${mote.size}px`,
-                background:
+                backgroundColor: "#C9A96E",
+                backgroundImage:
                   "radial-gradient(circle, #FFF8E6 0%, #C9A96E 65%, transparent 100%)",
-                boxShadow: "0 0 10px rgba(201,169,110,0.65)",
+                boxShadow: "0 0 10px rgba(201,169,110,0.55)",
                 animationDuration: mote.duration,
                 animationDelay: mote.delay,
                 "--mote-dx": mote.dx,
@@ -94,20 +90,24 @@ export default function WaxSealGate({
           ))}
         </div>
 
-        {/* Floating delicate butterflies */}
+        {/* Delicate butterflies kept below the top title band */}
         <ButterflyMotif
-          className="w-10 h-8 fixed top-20 left-5 sm:left-16 opacity-65 animate-float-slow pointer-events-none"
-          color="#B3C7F9"
+          className="w-8 h-7 fixed top-36 left-3 sm:left-14 opacity-60 animate-float-slow pointer-events-none"
+          color="#1E2E4F"
         />
         <ButterflyMotif
-          className="w-9 h-7 fixed bottom-16 right-6 sm:right-16 opacity-65 animate-float-slow pointer-events-none"
+          className="w-8 h-7 fixed bottom-14 right-4 sm:right-14 opacity-65 animate-float-slow pointer-events-none"
           color="#C9A96E"
         />
 
         {/* Language switcher on cover */}
-        <div className="fixed top-4 right-4 z-20 safe-top">
+        <div className="fixed top-3.5 right-3.5 z-20 safe-top">
           <div
-            className="inline-flex items-center rounded-full bg-[#131F37]/80 backdrop-blur-md border border-[#C9A96E]/55 p-0.5 shadow-soft"
+            style={{
+              backgroundColor: "#FAFBFD",
+              backgroundImage: "linear-gradient(180deg, #FFFFFF 0%, #FAFBFD 100%)",
+            }}
+            className="inline-flex items-center rounded-full border border-[#C9A96E]/75 p-0.5 shadow-soft"
             role="group"
             aria-label="Language switcher"
           >
@@ -116,8 +116,8 @@ export default function WaxSealGate({
               onClick={() => onToggleLang("kh")}
               className={`px-3 py-1 rounded-full text-xs font-medium font-kh-body transition-colors ${
                 lang === "kh"
-                  ? "bg-[#C9A96E] text-[#1E2E4F]"
-                  : "text-[#EEF3FE]/80 hover:text-[#FAFBFD]"
+                  ? "bg-[#1E2E4F] text-[#FAFBFD]"
+                  : "text-[#1E2E4F]/75 hover:text-[#1E2E4F]"
               }`}
             >
               ខ្មែរ
@@ -127,8 +127,8 @@ export default function WaxSealGate({
               onClick={() => onToggleLang("en")}
               className={`px-3 py-1 rounded-full text-xs font-medium font-en-body transition-colors ${
                 lang === "en"
-                  ? "bg-[#C9A96E] text-[#1E2E4F]"
-                  : "text-[#EEF3FE]/80 hover:text-[#FAFBFD]"
+                  ? "bg-[#1E2E4F] text-[#FAFBFD]"
+                  : "text-[#1E2E4F]/75 hover:text-[#1E2E4F]"
               }`}
             >
               EN
@@ -137,9 +137,10 @@ export default function WaxSealGate({
         </div>
 
         {/* Main centered cover composition */}
-        <div className="relative z-10 w-full max-w-[420px] flex flex-col items-center text-center animate-fade-up">
+        <div className="relative z-10 w-full max-w-[400px] flex flex-col items-center text-center animate-fade-up">
+          {/* Solid Midnight Navy heading (clear contrast & Force Dark safe) */}
           <p
-            className={`foil-gold-text animate-shimmer mb-3 ${
+            className={`mb-4 text-[#1E2E4F] ${
               lang === "kh"
                 ? "font-kh-display text-[1.2rem] sm:text-[1.45rem]"
                 : "font-en-display text-2xl sm:text-3xl tracking-[0.18em] uppercase font-semibold"
@@ -148,9 +149,16 @@ export default function WaxSealGate({
             {lang === "kh" ? "សិរីមង្គលអាពាហ៍ពិពាហ៍" : "Wedding Invitation"}
           </p>
 
-          {/* Pearl White luminous medallion showcasing midnight-navy monogram.png */}
-          <div className="relative my-2 p-1.5 rounded-full bg-gradient-to-br from-[#FAFBFD] via-[#EEF3FE] to-[#B3C7F9] shadow-luxe">
-            <div className="w-44 h-44 sm:w-52 sm:h-52 rounded-full bg-[#FAFBFD] border border-[#C9A96E]/75 flex items-center justify-center p-5 shadow-inner">
+          {/* Pearl White monogram circle protected with linear-gradient against Force Dark */}
+          <div
+            style={{
+              backgroundColor: "#FAFBFD",
+              backgroundImage:
+                "linear-gradient(135deg, #FFFFFF 0%, #EEF3FE 55%, #B3C7F9 100%)",
+            }}
+            className="relative my-1.5 p-1.5 rounded-full shadow-luxe"
+          >
+            <div className="monogram-circle w-44 h-44 sm:w-48 sm:h-48 rounded-full border border-[#C9A96E]/80 flex items-center justify-center p-5 shadow-inner">
               {!monogramFailed ? (
                 <img
                   src={weddingData.media.monogram}
@@ -162,42 +170,44 @@ export default function WaxSealGate({
                 <p className="font-kh-display text-lg text-[#1E2E4F]">
                   {weddingData.couple.groom.shortKh}
                   <br />
-                  <span className="text-[#C9A96E]">&amp;</span>
+                  <span className="text-[#8A6B32]">&amp;</span>
                   <br />
                   {weddingData.couple.bride.shortKh}
                 </p>
               )}
             </div>
-            {/* Decorative outer hairline ring */}
             <span
-              className="pointer-events-none absolute -inset-2 rounded-full border border-dashed border-[#C9A96E]/60"
+              className="pointer-events-none absolute -inset-2 rounded-full border border-dashed border-[#C9A96E]/75"
               aria-hidden="true"
             />
           </div>
 
-          <p className="mt-4 foil-pearl-text font-en-display text-xl sm:text-2xl font-medium tracking-[0.22em]">
-            {weddingData.couple.groom.nameEn} &amp; {weddingData.couple.bride.nameEn}
+          {/* Solid Midnight Navy English couple name */}
+          <p className="mt-4 font-en-display text-[1.4rem] sm:text-2xl font-semibold tracking-[0.18em] text-[#1E2E4F]">
+            {weddingData.couple.groom.nameEn}{" "}
+            <span className="text-[#8A6B32] italic font-normal">&amp;</span>{" "}
+            {weddingData.couple.bride.nameEn}
           </p>
 
-          <p className="mt-1.5 font-en-display text-sm tracking-[0.28em] text-[#B3C7F9] font-medium">
+          <p className="mt-1 font-en-display text-sm tracking-[0.26em] text-[#1E2E4F]/85 font-semibold">
             {dateDisplay}
           </p>
 
-          <GoldDivider className="max-w-[180px] mx-auto my-5" />
+          <GoldDivider className="max-w-[175px] mx-auto my-4" />
 
-          {/* Notched-corner double-border plaque holding personalized guest name */}
+          {/* Notched-corner light plaque holding personalized guest name */}
           <p
-            className={`text-xs mb-2 text-[#C9A96E] ${
+            className={`text-xs mb-1.5 text-[#8A6B32] font-semibold ${
               lang === "kh"
-                ? "font-kh-body font-medium"
+                ? "font-kh-body"
                 : "font-en-body uppercase tracking-[0.22em]"
             }`}
           >
             {lang === "kh" ? "សូមគោរពអញ្ជើញ" : "Cordially Inviting"}
           </p>
 
-          <NotchedPlaque variant="dark" className="w-full max-w-[340px] mb-7">
-            <p className="font-kh-body font-semibold text-[#FAFBFD] text-[1.08rem] sm:text-[1.18rem] leading-[1.75] break-words">
+          <NotchedPlaque variant="light" className="w-full max-w-[330px] mb-6 py-3">
+            <p className="font-kh-body font-semibold text-[#1E2E4F] text-[1.08rem] sm:text-[1.18rem] leading-[1.75] break-words">
               {guestName}
             </p>
           </NotchedPlaque>
@@ -206,7 +216,7 @@ export default function WaxSealGate({
           <button
             type="button"
             onClick={onOpen}
-            className="wax-seal-btn animate-seal-pulse relative w-[92px] h-[92px] sm:w-[98px] sm:h-[98px] rounded-full flex flex-col items-center justify-center text-[#1E2E4F] transition-transform duration-200 hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FAFBFD] focus-visible:ring-offset-4 focus-visible:ring-offset-[#1E2E4F] cursor-pointer"
+            className="wax-seal-btn animate-seal-pulse relative w-[90px] h-[90px] sm:w-[96px] sm:h-[96px] rounded-full flex flex-col items-center justify-center text-[#1E2E4F] transition-transform duration-200 hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E2E4F] focus-visible:ring-offset-4 focus-visible:ring-offset-[#EEF3FE] cursor-pointer"
             aria-label={
               lang === "kh"
                 ? "ចុចលើត្រាមាស ដើម្បីបើកលិខិតអញ្ជើញ"
@@ -214,21 +224,21 @@ export default function WaxSealGate({
             }
           >
             <span
-              className="absolute inset-[7px] rounded-full border border-[#FAFBFD]/60 pointer-events-none"
+              className="absolute inset-[7px] rounded-full border border-[#FAFBFD]/65 pointer-events-none"
               aria-hidden="true"
             />
             <span
               className="absolute inset-[11px] rounded-full border border-[#7A5922]/30 pointer-events-none"
               aria-hidden="true"
             />
-            <LotusSealIcon className="w-8 h-8 text-[#1E2E4F]/90 mb-0.5" />
+            <LotusSealIcon className="w-8 h-8 text-[#1E2E4F] mb-0.5" />
             <span className="font-en-display text-[11px] tracking-[0.22em] font-bold text-[#1E2E4F] uppercase">
               Open
             </span>
           </button>
 
           <p
-            className={`mt-4 text-xs sm:text-[0.84rem] text-[#EEF3FE]/85 max-w-[260px] ${
+            className={`mt-3.5 text-xs sm:text-[0.84rem] text-[#1E2E4F] font-medium max-w-[260px] ${
               lang === "kh" ? "font-kh-body" : "font-en-body"
             }`}
           >
@@ -238,7 +248,7 @@ export default function WaxSealGate({
           </p>
 
           <p
-            className={`mt-4 text-[11px] text-[#B3C7F9]/75 ${
+            className={`mt-3 text-[11px] text-[#1E2E4F]/75 ${
               lang === "kh" ? "font-kh-body" : "font-en-body tracking-wide"
             }`}
           >

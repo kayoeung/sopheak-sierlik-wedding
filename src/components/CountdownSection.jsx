@@ -17,8 +17,7 @@ function computeTimeLeft(targetIso) {
 }
 
 /**
- * Compact single-row countdown strip designed to sit directly below the
- * Hero date block without adding a tall standalone section.
+ * Compact single-row countdown strip placed right below the Hero date block.
  */
 export default function CountdownSection({ lang }) {
   const [timeLeft, setTimeLeft] = useState(() =>
@@ -34,9 +33,9 @@ export default function CountdownSection({ lang }) {
 
   if (timeLeft.done) {
     return (
-      <div className="mt-3 max-w-lg mx-auto rounded-full bg-[#13203A]/75 border border-[#C9A96E]/55 px-4 py-2 text-center">
+      <div className="light-glass-card mt-3 max-w-lg mx-auto rounded-full border border-[#C9A96E]/65 px-4 py-2 text-center shadow-soft">
         <p
-          className={`inline-flex items-center gap-2 text-xs sm:text-sm text-[#FAFBFD] font-medium ${
+          className={`inline-flex items-center gap-2 text-xs sm:text-sm text-[#1E2E4F] font-semibold ${
             lang === "kh" ? "font-kh-body" : "font-en-body"
           }`}
         >
@@ -60,7 +59,11 @@ export default function CountdownSection({ lang }) {
 
   return (
     <div
-      className="mt-3 max-w-lg mx-auto rounded-full bg-[#13203A]/78 backdrop-blur-md border border-[#C9A96E]/50 px-3 py-2 sm:px-5 sm:py-2.5 flex items-center justify-around gap-1 shadow-soft"
+      style={{
+        backgroundColor: "#FAFBFD",
+        backgroundImage: "linear-gradient(180deg, #FFFFFF 0%, #EEF3FE 100%)",
+      }}
+      className="mt-3 max-w-lg mx-auto rounded-full border border-[#B3C7F9] px-3 py-2 sm:px-5 sm:py-2.5 flex items-center justify-around gap-1 shadow-soft"
       role="timer"
       aria-live="off"
       aria-label={lang === "kh" ? "រាប់ថយក្រោយដល់ថ្ងៃមង្គល" : "Countdown to wedding"}
@@ -68,11 +71,11 @@ export default function CountdownSection({ lang }) {
       {units.map((unit, idx) => (
         <React.Fragment key={unit.labelEn}>
           <div className="flex items-baseline justify-center gap-1 min-w-0">
-            <span className="font-en-display font-semibold tabular-nums text-[1.2rem] sm:text-[1.45rem] leading-none text-[#FAFBFD]">
+            <span className="font-en-display font-bold tabular-nums text-[1.22rem] sm:text-[1.45rem] leading-none text-[#1E2E4F]">
               {unit.value}
             </span>
             <span
-              className={`text-[10px] sm:text-[11px] font-medium text-[#B3C7F9] ${
+              className={`text-[10px] sm:text-[11px] font-medium text-[#1E2E4F]/75 ${
                 lang === "kh" ? "font-kh-body" : "font-en-body uppercase tracking-wider"
               }`}
             >
@@ -80,7 +83,7 @@ export default function CountdownSection({ lang }) {
             </span>
           </div>
           {idx < units.length - 1 && (
-            <span className="text-[#C9A96E]/80 font-en-display text-sm leading-none" aria-hidden="true">
+            <span className="text-[#C9A96E] font-en-display font-bold text-sm leading-none" aria-hidden="true">
               :
             </span>
           )}
