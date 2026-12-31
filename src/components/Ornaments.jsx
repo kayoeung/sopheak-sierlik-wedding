@@ -339,6 +339,60 @@ export function NotchedPlaque({
 }
 
 /**
+ * Subtle pastel blue & lavender rose/hydrangea corner bouquet matching
+ * public/images/floral-arch.png and public/images/garden-path.png.
+ */
+export function PastelFloralCorner({ position = "tl", className = "w-14 h-14" }) {
+  const transforms = {
+    tl: "",
+    tr: "scale(-1, 1)",
+    bl: "scale(1, -1)",
+    br: "scale(-1, -1)",
+  };
+  return (
+    <svg
+      viewBox="0 0 80 80"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      style={{ transform: transforms[position] }}
+      aria-hidden="true"
+    >
+      {/* Delicate silver filigree corner curve */}
+      <path
+        d="M5 62 V18 C5 10.8 10.8 5 18 5 H62"
+        stroke="#B3C7F9"
+        strokeOpacity="0.72"
+        strokeWidth="1"
+        strokeLinecap="round"
+      />
+      <path
+        d="M11 42 C11 22 22 11 42 11"
+        stroke="#C9A96E"
+        strokeOpacity="0.52"
+        strokeWidth="0.9"
+        strokeLinecap="round"
+      />
+      {/* Silvery-blue leaves */}
+      <path d="M24 14 C32 7 42 8 46 14 C38 19 29 19 24 14Z" fill="#B3C7F9" fillOpacity="0.42" />
+      <path d="M14 26 C8 34 9 44 15 48 C19 40 19 31 14 26Z" fill="#B3C7F9" fillOpacity="0.38" />
+      <path d="M38 10 C43 4 50 4 54 9 C48 13 42 13 38 10Z" fill="#C9D8FB" fillOpacity="0.5" />
+      {/* Soft lavender hydrangea florets */}
+      <circle cx="29" cy="18" r="4.5" fill="#D5CCF4" fillOpacity="0.68" />
+      <circle cx="34" cy="13" r="3.4" fill="#CFC4F2" fillOpacity="0.58" />
+      <circle cx="19" cy="30" r="4.2" fill="#D5CCF4" fillOpacity="0.62" />
+      {/* Pastel periwinkle rosebud at corner (soft concentric petals) */}
+      <circle cx="16" cy="16" r="8.2" fill="#B3C7F9" fillOpacity="0.72" stroke="#FAFBFD" strokeWidth="1" />
+      <circle cx="16" cy="16" r="5" fill="#DCE7FD" fillOpacity="0.58" stroke="#FAFBFD" strokeWidth="0.75" />
+      <circle cx="16" cy="16" r="2.2" fill="#FAFBFD" fillOpacity="0.88" />
+      {/* Small pearl-white jasmine blossom */}
+      <circle cx="26" cy="26" r="3.2" fill="#FAFBFD" stroke="#C9A96E" strokeOpacity="0.6" strokeWidth="0.7" />
+      <circle cx="26" cy="26" r="1.1" fill="#C9A96E" fillOpacity="0.75" />
+    </svg>
+  );
+}
+
+/**
  * Corner flourish bracket for luxury wedding cards.
  */
 export function CornerFlourish({ className = "w-10 h-10", position = "tl" }) {

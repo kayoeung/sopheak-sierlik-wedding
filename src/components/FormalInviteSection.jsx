@@ -3,10 +3,10 @@ import { weddingData } from "../data/weddingData";
 import { useReveal } from "../hooks/useReveal";
 import {
   ButterflyMotif,
-  CornerFlourish,
   GoldDivider,
   HeartLineConnector,
   NotchedPlaque,
+  PastelFloralCorner,
 } from "./Ornaments";
 import { AngkorTempleBackdrop } from "./CambodianLandscapes";
 
@@ -30,10 +30,10 @@ export default function FormalInviteSection({ lang, guestName }) {
         }`}
       >
         <div className="stationery-card rounded-[26px] px-4 py-6 sm:px-8 sm:py-9 text-center relative overflow-hidden">
-          <CornerFlourish position="tl" className="w-10 h-10 absolute top-3 left-3 opacity-85" />
-          <CornerFlourish position="tr" className="w-10 h-10 absolute top-3 right-3 opacity-85" />
-          <CornerFlourish position="bl" className="w-10 h-10 absolute bottom-3 left-3 opacity-85" />
-          <CornerFlourish position="br" className="w-10 h-10 absolute bottom-3 right-3 opacity-85" />
+          <PastelFloralCorner position="tl" className="w-12 h-12 sm:w-14 sm:h-14 absolute top-1.5 left-1.5 opacity-85 pointer-events-none" />
+          <PastelFloralCorner position="tr" className="w-12 h-12 sm:w-14 sm:h-14 absolute top-1.5 right-1.5 opacity-85 pointer-events-none" />
+          <PastelFloralCorner position="bl" className="w-12 h-12 sm:w-14 sm:h-14 absolute bottom-1.5 left-1.5 opacity-85 pointer-events-none" />
+          <PastelFloralCorner position="br" className="w-12 h-12 sm:w-14 sm:h-14 absolute bottom-1.5 right-1.5 opacity-85 pointer-events-none" />
 
           {/* Monogram crest */}
           <div className="stagger-1">

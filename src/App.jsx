@@ -17,7 +17,7 @@ import MusicToggle from "./components/MusicToggle";
 
 export default function App() {
   const [lang, setLang] = useState("kh");
-  // "closed" -> "opening" (~2.35s graceful butterfly reveal) -> "open" (gate unmounted)
+  // "closed" -> "opening" (~3.2s 3D frosted gate swing + garden path + butterflies) -> "open" (gate unmounted)
   const [gateStage, setGateStage] = useState("closed");
   const [isPlaying, setIsPlaying] = useState(false);
   const [toast, setToast] = useState(null);
@@ -109,7 +109,7 @@ export default function App() {
     const prefersReduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const durationMs = prefersReduced ? 340 : 2400;
+    const durationMs = prefersReduced ? 340 : 3250;
 
     if (gateTimerRef.current) window.clearTimeout(gateTimerRef.current);
     gateTimerRef.current = window.setTimeout(() => {

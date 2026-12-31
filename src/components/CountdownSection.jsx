@@ -63,19 +63,19 @@ export default function CountdownSection({ lang }) {
         backgroundColor: "#FAFBFD",
         backgroundImage: "linear-gradient(180deg, #FFFFFF 0%, #EEF3FE 100%)",
       }}
-      className="mt-3 max-w-lg mx-auto rounded-full border border-[#B3C7F9] px-3 py-2 sm:px-5 sm:py-2.5 flex items-center justify-around gap-1 shadow-soft"
+      className="mt-2.5 max-w-lg mx-auto rounded-full border border-[#B3C7F9] px-2.5 py-1.5 sm:px-5 sm:py-2.5 flex items-center justify-around gap-0.5 sm:gap-1 shadow-soft"
       role="timer"
       aria-live="off"
       aria-label={lang === "kh" ? "រាប់ថយក្រោយដល់ថ្ងៃមង្គល" : "Countdown to wedding"}
     >
       {units.map((unit, idx) => (
         <React.Fragment key={unit.labelEn}>
-          <div className="flex items-baseline justify-center gap-1 min-w-0">
-            <span className="font-en-display font-bold tabular-nums text-[1.22rem] sm:text-[1.45rem] leading-none text-[#1E2E4F]">
+          <div className="flex items-baseline justify-center gap-0.5 sm:gap-1 min-w-0">
+            <span className="font-en-display font-bold tabular-nums text-[1.06rem] sm:text-[1.4rem] leading-none text-[#1E2E4F]">
               {unit.value}
             </span>
             <span
-              className={`text-[10px] sm:text-[11px] font-medium text-[#1E2E4F]/75 ${
+              className={`text-[9px] sm:text-[11px] font-medium text-[#1E2E4F]/75 ${
                 lang === "kh" ? "font-kh-body" : "font-en-body uppercase tracking-wider"
               }`}
             >

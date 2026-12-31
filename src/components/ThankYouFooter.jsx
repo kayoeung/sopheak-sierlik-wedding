@@ -3,7 +3,12 @@ import { Check, Copy, MessageCircle, Phone, Send, Share2 } from "lucide-react";
 import { weddingData } from "../data/weddingData";
 import { useReveal } from "../hooks/useReveal";
 import { copyTextSafely, getCleanBaseUrl } from "../utils/share";
-import { ButterflyMotif, GoldDivider, SectionHeading } from "./Ornaments";
+import {
+  ButterflyMotif,
+  GoldDivider,
+  PastelFloralCorner,
+  SectionHeading,
+} from "./Ornaments";
 import { KohRongShorelineBackdrop } from "./CambodianLandscapes";
 
 export default function ThankYouFooter({ lang, onNotify, ariaHidden = false }) {
@@ -94,7 +99,11 @@ export default function ThankYouFooter({ lang, onNotify, ariaHidden = false }) {
           lang={lang}
         />
 
-        <div className="stationery-card mt-5 rounded-[26px] px-4 py-5 sm:px-8 sm:py-7 text-center">
+        <div className="stationery-card mt-5 rounded-[26px] px-4 py-5 sm:px-8 sm:py-7 text-center overflow-hidden">
+          <PastelFloralCorner position="tl" className="w-11 h-11 absolute top-1.5 left-1.5 opacity-80 pointer-events-none" />
+          <PastelFloralCorner position="tr" className="w-11 h-11 absolute top-1.5 right-1.5 opacity-80 pointer-events-none" />
+          <PastelFloralCorner position="bl" className="w-11 h-11 absolute bottom-1.5 left-1.5 opacity-70 pointer-events-none" />
+          <PastelFloralCorner position="br" className="w-11 h-11 absolute bottom-1.5 right-1.5 opacity-70 pointer-events-none" />
           <p
             className={`text-[0.84rem] sm:text-[0.92rem] text-[#1E2E4F]/90 max-w-2xl mx-auto ${
               lang === "kh" ? "font-kh-body leading-[1.85]" : "font-en-body leading-relaxed"

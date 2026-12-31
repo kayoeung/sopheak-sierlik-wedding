@@ -217,96 +217,133 @@
 }
 
 /* -------------------------------------------------------------------------- */
-/* Graceful Butterfly Reveal Opening Gate (~2.2s unhurried dissolve)          */
+/* Frosted-Glass 3D Double-Gate Reveal (rotateY -> garden-path -> hero fade)  */
 /* -------------------------------------------------------------------------- */
-.split-gate {
+.gate-stage {
   position: fixed;
   inset: 0;
   z-index: 50;
   overflow: hidden;
+  perspective: 1400px;
+  perspective-origin: 50% 48%;
+  transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1) 2.2s;
+  will-change: opacity;
+}
+
+.gate-stage.is-opening {
+  opacity: 0;
+}
+
+.gate-backdrop-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+  transform: scale(1);
+  transition: transform 2.65s cubic-bezier(0.22, 0.61, 0.36, 1) 0.12s;
+  will-change: transform;
+}
+
+.gate-stage.is-opening .gate-backdrop-img {
+  transform: scale(1.07);
+}
+
+.gate-doors-wrap {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
 }
 
 .gate-door {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 50.5%;
+  width: 50.25%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background-color: rgba(238, 243, 254, 0.72);
+  backdrop-filter: blur(11px);
+  -webkit-backdrop-filter: blur(11px);
   transition:
-    transform 1.75s cubic-bezier(0.32, 0.04, 0.18, 1) 0.38s,
-    opacity 1.65s ease-out 0.4s;
-  will-change: transform, opacity;
+    transform 1.85s cubic-bezier(0.32, 0.04, 0.16, 1) 0.18s,
+    box-shadow 1.4s ease 0.18s;
+  will-change: transform;
 }
 
 .gate-door-left {
   left: 0;
-  background-color: #eef3fe;
+  transform-origin: left center;
   background-image:
-    radial-gradient(circle at 100% 38%, rgba(250, 251, 253, 0.82), transparent 58%),
-    radial-gradient(circle at 20% 18%, rgba(201, 169, 110, 0.14), transparent 48%),
-    linear-gradient(180deg, #b3c7f9 0%, #dce7fd 46%, #eef3fe 100%);
-  border-right: 1px solid rgba(201, 169, 110, 0.58);
-  box-shadow: inset -14px 0 32px rgba(30, 46, 79, 0.08);
+    radial-gradient(circle at 100% 42%, rgba(250, 251, 253, 0.62), transparent 58%),
+    linear-gradient(135deg, rgba(179, 199, 249, 0.42) 0%, rgba(238, 243, 254, 0.64) 55%, rgba(250, 251, 253, 0.76) 100%);
+  border-right: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow: inset -12px 0 28px rgba(30, 46, 79, 0.08), inset -1px 0 0 rgba(201, 169, 110, 0.55);
 }
 
 .gate-door-right {
   right: 0;
-  background-color: #eef3fe;
+  transform-origin: right center;
   background-image:
-    radial-gradient(circle at 0% 38%, rgba(250, 251, 253, 0.82), transparent 58%),
-    radial-gradient(circle at 80% 18%, rgba(201, 169, 110, 0.14), transparent 48%),
-    linear-gradient(180deg, #b3c7f9 0%, #dce7fd 46%, #eef3fe 100%);
-  border-left: 1px solid rgba(201, 169, 110, 0.58);
-  box-shadow: inset 14px 0 32px rgba(30, 46, 79, 0.08);
+    radial-gradient(circle at 0% 42%, rgba(250, 251, 253, 0.62), transparent 58%),
+    linear-gradient(225deg, rgba(179, 199, 249, 0.42) 0%, rgba(238, 243, 254, 0.64) 55%, rgba(250, 251, 253, 0.76) 100%);
+  border-left: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow: inset 12px 0 28px rgba(30, 46, 79, 0.08), inset 1px 0 0 rgba(201, 169, 110, 0.55);
 }
 
-.split-gate.is-opening .gate-door-left {
-  transform: translate3d(-16%, 0, 0);
-  opacity: 0;
+.gate-stage.is-opening .gate-door-left {
+  transform: rotateY(-108deg);
+  box-shadow: inset -24px 0 42px rgba(30, 46, 79, 0.14);
 }
 
-.split-gate.is-opening .gate-door-right {
-  transform: translate3d(16%, 0, 0);
-  opacity: 0;
+.gate-stage.is-opening .gate-door-right {
+  transform: rotateY(108deg);
+  box-shadow: inset 24px 0 42px rgba(30, 46, 79, 0.14);
 }
 
 .gate-content {
   transition:
-    opacity 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.32s,
-    transform 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.32s;
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
-.split-gate.is-opening .gate-content {
+.gate-stage.is-opening .gate-content {
   opacity: 0;
-  transform: scale(0.975);
+  transform: scale(0.95);
   pointer-events: none;
 }
 
-@keyframes sealDissolve {
-  0% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  45% {
-    transform: scale(0.9);
-    opacity: 0.72;
-  }
+@keyframes crestGlowPulse {
+  0%,
   100% {
-    transform: scale(0.68);
-    opacity: 0;
+    box-shadow:
+      0 14px 36px -12px rgba(30, 46, 79, 0.28),
+      0 0 0 0 rgba(179, 199, 249, 0.55);
   }
+  50% {
+    box-shadow:
+      0 16px 40px -12px rgba(30, 46, 79, 0.28),
+      0 0 0 12px rgba(179, 199, 249, 0);
+  }
+}
+
+.crest-glow-pulse {
+  animation: crestGlowPulse 3s ease-in-out infinite;
 }
 
 @keyframes sealGlowRipple {
   0% {
-    transform: scale(0.7);
+    transform: scale(0.72);
     opacity: 0.85;
-    box-shadow: 0 0 0 0 rgba(201, 169, 110, 0.65), 0 0 28px rgba(201, 169, 110, 0.55);
+    box-shadow: 0 0 0 0 rgba(201, 169, 110, 0.6), 0 0 28px rgba(179, 199, 249, 0.65);
   }
   100% {
-    transform: scale(2.85);
+    transform: scale(3);
     opacity: 0;
-    box-shadow: 0 0 0 18px rgba(201, 169, 110, 0), 0 0 40px rgba(179, 199, 249, 0);
+    box-shadow: 0 0 0 18px rgba(201, 169, 110, 0), 0 0 44px rgba(179, 199, 249, 0);
   }
 }
 
@@ -316,9 +353,9 @@
     opacity: 0;
   }
   18% {
-    opacity: 0.95;
+    opacity: 0.96;
   }
-  58% {
+  60% {
     transform: translate3d(var(--mx, 20px), var(--my, -110px), 0) scale(var(--s1, 0.95)) rotate(var(--r1, 8deg));
     opacity: 0.92;
   }
@@ -328,15 +365,10 @@
   }
 }
 
-.seal-dissolve {
-  animation: sealDissolve 0.82s cubic-bezier(0.32, 0, 0.2, 1) forwards;
-  will-change: transform, opacity;
-}
-
 .seal-glow-ripple {
-  border: 1.5px solid rgba(201, 169, 110, 0.85);
-  background-image: radial-gradient(circle, rgba(201, 169, 110, 0.32) 0%, rgba(201, 169, 110, 0) 70%);
-  animation: sealGlowRipple 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  border: 1.5px solid rgba(201, 169, 110, 0.82);
+  background-image: radial-gradient(circle, rgba(250, 251, 253, 0.55) 0%, rgba(179, 199, 249, 0) 70%);
+  animation: sealGlowRipple 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   will-change: transform, opacity;
 }
 
@@ -599,30 +631,28 @@
     animation: none !important;
   }
 
-  .gate-door {
+  .gate-stage {
     transition: opacity 0.3s ease !important;
-    transform: none !important;
   }
 
+  .gate-door,
+  .gate-backdrop-img,
   .gate-content {
-    transition: opacity 0.3s ease !important;
+    transition: opacity 0.25s ease !important;
     transform: none !important;
   }
 
-  .split-gate.is-opening .gate-door-left,
-  .split-gate.is-opening .gate-door-right,
-  .split-gate.is-opening .gate-content {
+  .gate-stage.is-opening .gate-door-left,
+  .gate-stage.is-opening .gate-door-right,
+  .gate-stage.is-opening .gate-backdrop-img,
+  .gate-stage.is-opening .gate-content {
     transform: none !important;
-    opacity: 0;
   }
 
+  .crest-glow-pulse,
   .reveal-butterfly-layer,
   .seal-glow-ripple {
-    display: none !important;
-  }
-
-  .seal-dissolve {
     animation: none !important;
-    opacity: 0;
+    display: none !important;
   }
 }

@@ -1,192 +1,191 @@
 import React, { useState } from "react";
 import { weddingData } from "../data/weddingData";
 import { FineLineButterfly } from "./AmbientLayer";
-import {
-  ButterflyMotif,
-  GoldDivider,
-  HangingVineGarland,
-  LotusSealIcon,
-  NotchedPlaque,
-} from "./Ornaments";
-
-const COVER_MOTES = [
-  { left: "14%", top: "24%", size: 4, duration: "6.5s", delay: "0s", dx: "16px", opacity: 0.65 },
-  { left: "26%", top: "62%", size: 3.5, duration: "7.8s", delay: "1.4s", dx: "-14px", opacity: 0.55 },
-  { left: "62%", top: "28%", size: 4.5, duration: "7s", delay: "0.8s", dx: "-18px", opacity: 0.6 },
-  { left: "78%", top: "58%", size: 3.5, duration: "8.8s", delay: "3.1s", dx: "14px", opacity: 0.58 },
-  { left: "86%", top: "22%", size: 4, duration: "6.9s", delay: "1.9s", dx: "-12px", opacity: 0.56 },
-];
+import { GoldDivider, PastelFloralCorner } from "./Ornaments";
 
 /**
- * Slow, graceful flying butterfly reveal launched behind the wax seal on tap:
- * 1 focal pair (#7 Together) gliding diagonally across center + 7 smaller
- * fine-line butterflies (#1 Dreamer, #3 Freedom, #11 Magic, #4 Balance, #10 Hope)
- * fluttering upward and outward.
+ * 2x delicate pastel blue, lavender & champagne-gold butterflies sweeping
+ * gracefully across the sunlit garden path as the frosted-glass gates open.
  */
 const REVEAL_FLOCK = [
-  // Focal graceful pair gliding smoothly diagonally across the center (2x base size)
   {
     id: "focal-pair",
     variant: "together",
-    color: "#C9A96E",
-    size: "w-[192px] h-[192px] sm:w-[224px] sm:h-[224px]",
-    delay: "0.08s",
-    duration: "2.15s",
-    sx: "-14px",
-    sy: "30px",
-    mx: "18px",
-    my: "-110px",
-    ex: "92px",
-    ey: "-290px",
+    color: "#7A9AE6",
+    size: "w-[184px] h-[184px] sm:w-[220px] sm:h-[220px]",
+    delay: "0.28s",
+    duration: "2.45s",
+    sx: "-24px",
+    sy: "54px",
+    mx: "20px",
+    my: "-105px",
+    ex: "110px",
+    ey: "-295px",
     r0: "-8deg",
     r1: "5deg",
     r2: "12deg",
-    s0: 0.55,
-    s1: 1.02,
-    s2: 1.12,
+    s0: 0.52,
+    s1: 1.0,
+    s2: 1.1,
   },
-  // 7 smaller delicate butterflies fluttering slowly upward & outward (2x base size)
   {
     id: "bf-left-1",
     variant: "dreamer",
-    color: "#C9A96E",
-    size: "w-[88px] h-[96px] sm:w-[96px] sm:h-[112px]",
-    delay: "0.12s",
-    duration: "2.05s",
+    color: "#B3C7F9",
+    size: "w-[92px] h-[104px] sm:w-[104px] sm:h-[118px]",
+    delay: "0.34s",
+    duration: "2.3s",
     sx: "-18px",
-    sy: "16px",
-    mx: "-86px",
+    sy: "30px",
+    mx: "-92px",
     my: "-95px",
-    ex: "-148px",
-    ey: "-265px",
+    ex: "-158px",
+    ey: "-260px",
     r0: "6deg",
     r1: "-10deg",
     r2: "-18deg",
     s0: 0.42,
-    s1: 0.92,
-    s2: 0.85,
+    s1: 0.94,
+    s2: 0.86,
   },
   {
     id: "bf-right-1",
     variant: "freedom",
-    color: "#7A9AE6",
+    color: "#C9A96E",
     size: "w-[96px] h-[112px] sm:w-[112px] sm:h-[128px]",
-    delay: "0.16s",
-    duration: "2.1s",
+    delay: "0.38s",
+    duration: "2.35s",
     sx: "18px",
-    sy: "10px",
-    mx: "78px",
+    sy: "22px",
+    mx: "86px",
     my: "-120px",
-    ex: "146px",
-    ey: "-295px",
+    ex: "156px",
+    ey: "-290px",
     r0: "-6deg",
     r1: "8deg",
     r2: "16deg",
     s0: 0.4,
-    s1: 0.94,
-    s2: 0.86,
+    s1: 0.95,
+    s2: 0.88,
   },
   {
     id: "bf-left-2",
     variant: "magic",
     color: "#1E2E4F",
-    size: "w-[80px] h-[88px] sm:w-[96px] sm:h-[104px]",
-    delay: "0.24s",
-    duration: "1.95s",
-    sx: "-8px",
-    sy: "22px",
-    mx: "-52px",
+    size: "w-[82px] h-[90px] sm:w-[96px] sm:h-[104px]",
+    delay: "0.46s",
+    duration: "2.2s",
+    sx: "-10px",
+    sy: "36px",
+    mx: "-58px",
     my: "-145px",
-    ex: "-102px",
+    ex: "-112px",
     ey: "-320px",
     r0: "-4deg",
     r1: "-14deg",
     r2: "-6deg",
     s0: 0.36,
-    s1: 0.82,
-    s2: 0.72,
+    s1: 0.84,
+    s2: 0.74,
   },
   {
     id: "bf-right-2",
     variant: "magic",
-    color: "#C9A96E",
-    size: "w-[80px] h-[88px] sm:w-[96px] sm:h-[104px]",
-    delay: "0.28s",
-    duration: "2.0s",
+    color: "#7A9AE6",
+    size: "w-[84px] h-[92px] sm:w-[96px] sm:h-[104px]",
+    delay: "0.52s",
+    duration: "2.25s",
     sx: "22px",
-    sy: "26px",
+    sy: "38px",
     mx: "108px",
     my: "-62px",
     ex: "162px",
-    ey: "-210px",
+    ey: "-215px",
     r0: "8deg",
     r1: "14deg",
     r2: "20deg",
     s0: 0.42,
-    s1: 0.85,
+    s1: 0.86,
     s2: 0.75,
   },
   {
     id: "bf-top-1",
     variant: "hope",
-    color: "#7A9AE6",
-    size: "w-[72px] h-[88px] sm:w-[88px] sm:h-[104px]",
-    delay: "0.34s",
-    duration: "1.9s",
+    color: "#FAFBFD",
+    size: "w-[76px] h-[90px] sm:w-[92px] sm:h-[108px]",
+    delay: "0.58s",
+    duration: "2.1s",
     sx: "0px",
-    sy: "12px",
+    sy: "16px",
     mx: "-26px",
     my: "-175px",
-    ex: "-48px",
+    ex: "-46px",
     ey: "-340px",
     r0: "0deg",
     r1: "-8deg",
     r2: "4deg",
     s0: 0.35,
-    s1: 0.85,
+    s1: 0.86,
     s2: 0.78,
   },
-  {
-    id: "bf-low-left",
-    variant: "balance",
-    color: "#1E2E4F",
-    size: "w-[72px] h-[80px] sm:w-[88px] sm:h-[96px]",
-    delay: "0.3s",
-    duration: "2.0s",
-    sx: "-24px",
-    sy: "34px",
-    mx: "-116px",
-    my: "-48px",
-    ex: "-165px",
-    ey: "-175px",
-    r0: "-10deg",
-    r1: "-16deg",
-    r2: "-22deg",
-    s0: 0.38,
-    s1: 0.78,
-    s2: 0.7,
-  },
-  {
-    id: "bf-right-3",
-    variant: "dreamer",
-    color: "#B3C7F9",
-    size: "w-[88px] h-[96px] sm:w-[96px] sm:h-[112px]",
-    delay: "0.38s",
-    duration: "1.9s",
-    sx: "10px",
-    sy: "28px",
-    mx: "56px",
-    my: "-155px",
-    ex: "118px",
-    ey: "-330px",
-    r0: "5deg",
-    r1: "12deg",
-    r2: "18deg",
-    s0: 0.38,
-    s1: 0.88,
-    s2: 0.8,
-  },
 ];
+
+/**
+ * Silver-filigree arched inner ornament drawn on each frosted-glass gate leaf.
+ */
+function GateFiligreeLeaf({ flip = false }) {
+  return (
+    <svg
+      viewBox="0 0 180 560"
+      fill="none"
+      preserveAspectRatio="none"
+      className="absolute inset-0 w-full h-full pointer-events-none opacity-80"
+      style={flip ? { transform: "scaleX(-1)" } : undefined}
+      aria-hidden="true"
+    >
+      {/* Outer arched silver frame matching the right gate half */}
+      <path
+        d="M14 544 V136 C14 70 68 24 178 18 V544 H14 Z"
+        stroke="#FFFFFF"
+        strokeWidth="2.2"
+        strokeOpacity="0.92"
+      />
+      <path
+        d="M24 534 V142 C24 82 74 38 168 32 V534 H24 Z"
+        stroke="#C9A96E"
+        strokeWidth="1.15"
+        strokeOpacity="0.62"
+      />
+      {/* Delicate vertical filigree bar */}
+      <path d="M96 50 V520" stroke="#B3C7F9" strokeOpacity="0.58" strokeWidth="1" />
+      <path
+        d="M96 140 C68 160 68 205 96 225 C124 205 124 160 96 140 Z"
+        stroke="#FFFFFF"
+        strokeOpacity="0.72"
+        strokeWidth="1.2"
+      />
+      <path
+        d="M96 340 C66 362 66 410 96 432 C126 410 126 362 96 340 Z"
+        stroke="#FFFFFF"
+        strokeOpacity="0.72"
+        strokeWidth="1.2"
+      />
+      {/* Subtle floral scroll swirls along inner seam */}
+      <path
+        d="M178 90 C142 96 128 124 146 144 C156 154 170 150 176 140"
+        stroke="#C9A96E"
+        strokeOpacity="0.55"
+        strokeWidth="1.1"
+      />
+      <path
+        d="M178 468 C142 462 128 434 146 414 C156 404 170 408 176 418"
+        stroke="#C9A96E"
+        strokeOpacity="0.55"
+        strokeWidth="1.1"
+      />
+    </svg>
+  );
+}
 
 export default function WaxSealGate({
   stage = "closed",
@@ -198,18 +197,16 @@ export default function WaxSealGate({
   const [monogramFailed, setMonogramFailed] = useState(false);
   const dateDisplay = weddingData.event.dateShort.replaceAll("-", " . ");
   const isOpening = stage === "opening";
+  const gardenPathUrl = `${import.meta.env.BASE_URL}images/garden-path.png`;
 
-  const handleSealClick = () => {
-    // Guard against double-taps while the graceful reveal sequence runs
+  const handleOpenClick = () => {
     if (stage !== "closed") return;
     onOpen();
   };
 
   return (
     <div
-      className={`split-gate overflow-hidden ${
-        isOpening ? "is-opening pointer-events-none" : ""
-      }`}
+      className={`gate-stage ${isOpening ? "is-opening pointer-events-none" : ""}`}
       role="dialog"
       aria-modal="true"
       aria-hidden={isOpening}
@@ -219,72 +216,56 @@ export default function WaxSealGate({
           : "Wedding Invitation Cover"
       }
     >
-      {/* Light-mode Periwinkle Blue -> Ice Mist cover layer dissolving smoothly */}
-      <div className="gate-door gate-door-left" aria-hidden="true">
-        <div className="absolute inset-y-8 left-4 right-3 border border-[#C9A96E]/35 rounded-l-3xl pointer-events-none hidden sm:block" />
-      </div>
-      <div className="gate-door gate-door-right" aria-hidden="true">
-        <div className="absolute inset-y-8 right-4 left-3 border border-[#C9A96E]/35 rounded-r-3xl pointer-events-none hidden sm:block" />
-      </div>
+      {/* Sunlit fairytale garden path revealed when the 3D frosted gates swing open */}
+      <img
+        src={gardenPathUrl}
+        alt=""
+        aria-hidden="true"
+        loading="eager"
+        decoding="async"
+        className="gate-backdrop-img"
+      />
 
-      {/* Scrollable centered cover content with generous mobile top clearance */}
-      <div className="gate-content absolute inset-0 overflow-y-auto overflow-x-hidden flex items-start sm:items-center justify-center px-4 pt-24 sm:pt-28 pb-12">
-        <div
-          className="fixed inset-0 pointer-events-none"
-          style={{
-            backgroundImage:
-              "radial-gradient(ellipse at 50% 34%, rgba(250,251,253,0.68), transparent 60%)",
-          }}
-          aria-hidden="true"
-        />
+      {/* Soft ethereal daylight veil over garden path for effortless butterfly readability */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundImage:
+            "radial-gradient(ellipse at 50% 44%, rgba(250, 251, 253, 0.22), rgba(179, 199, 249, 0.16) 72%, rgba(238, 243, 254, 0.28) 100%)",
+        }}
+        aria-hidden="true"
+      />
 
-        {/* Slim hanging vines anchored cleanly along top edge */}
-        <div className="fixed top-0 inset-x-0 flex justify-between pointer-events-none opacity-60 max-w-3xl mx-auto">
-          <HangingVineGarland className="w-[46%] min-w-[155px] h-14 sm:h-20 origin-top animate-sway-slow" />
-          <HangingVineGarland
-            className="w-[46%] min-w-[155px] h-14 sm:h-20 origin-top animate-sway-reverse"
-            flip
+      {/* 3D Frosted-Glass Double Gates swinging open via rotateY */}
+      <div className="gate-doors-wrap" aria-hidden="true">
+        <div className="gate-door gate-door-left">
+          <GateFiligreeLeaf />
+          <PastelFloralCorner
+            position="tl"
+            className="w-24 h-24 sm:w-32 sm:h-32 absolute top-0 left-0 opacity-90"
+          />
+          <PastelFloralCorner
+            position="bl"
+            className="w-20 h-20 sm:w-28 sm:h-28 absolute bottom-0 left-0 opacity-85"
           />
         </div>
 
-        {/* Cover gold shimmer motes */}
-        <div
-          className="fixed inset-0 pointer-events-none overflow-hidden"
-          aria-hidden="true"
-        >
-          {COVER_MOTES.map((mote, i) => (
-            <span
-              key={i}
-              className="ambient-mote"
-              style={{
-                left: mote.left,
-                top: mote.top,
-                width: `${mote.size}px`,
-                height: `${mote.size}px`,
-                backgroundColor: "#C9A96E",
-                backgroundImage:
-                  "radial-gradient(circle, #FFF8E6 0%, #C9A96E 65%, transparent 100%)",
-                boxShadow: "0 0 10px rgba(201,169,110,0.55)",
-                animationDuration: mote.duration,
-                animationDelay: mote.delay,
-                "--mote-dx": mote.dx,
-                "--mote-opacity": mote.opacity,
-              }}
-            />
-          ))}
+        <div className="gate-door gate-door-right">
+          <GateFiligreeLeaf flip />
+          <PastelFloralCorner
+            position="tr"
+            className="w-24 h-24 sm:w-32 sm:h-32 absolute top-0 right-0 opacity-90"
+          />
+          <PastelFloralCorner
+            position="br"
+            className="w-20 h-20 sm:w-28 sm:h-28 absolute bottom-0 right-0 opacity-85"
+          />
         </div>
+      </div>
 
-        {/* Delicate ambient butterflies kept along side edges below top title */}
-        <ButterflyMotif
-          className="w-[64px] h-[56px] fixed top-36 -left-2 sm:left-10 opacity-45 animate-float-slow pointer-events-none"
-          color="#1E2E4F"
-        />
-        <ButterflyMotif
-          className="w-[64px] h-[56px] fixed bottom-16 -right-1 sm:right-10 opacity-50 animate-float-slow pointer-events-none"
-          color="#C9A96E"
-        />
-
-        {/* Language switcher on cover */}
+      {/* Centered crest, decoded ?g= guest name, and "ចុចដើម្បីបើក / Tap to Open" */}
+      <div className="gate-content absolute inset-0 overflow-y-auto overflow-x-hidden flex items-start sm:items-center justify-center px-4 pt-20 sm:pt-12 pb-10">
+        {/* Language switcher with generous clearance */}
         <div className="fixed top-3.5 right-3.5 z-20 safe-top">
           <div
             style={{
@@ -322,84 +303,22 @@ export default function WaxSealGate({
           </div>
         </div>
 
-        {/* Main centered cover composition */}
-        <div className="relative z-10 w-full max-w-[400px] flex flex-col items-center text-center animate-fade-up">
+        <div className="relative z-10 w-full max-w-[390px] flex flex-col items-center text-center animate-fade-up">
           <p
-            className={`mb-4 text-[#1E2E4F] ${
+            className={`mb-4 text-[#1E2E4F] drop-shadow-[0_1px_1px_rgba(255,255,255,0.9)] ${
               lang === "kh"
-                ? "font-kh-display text-[1.2rem] sm:text-[1.45rem]"
+                ? "font-kh-display text-[1.18rem] sm:text-[1.42rem]"
                 : "font-en-display text-2xl sm:text-3xl tracking-[0.18em] uppercase font-semibold"
             }`}
           >
             {lang === "kh" ? "សិរីមង្គលអាពាហ៍ពិពាហ៍" : "Wedding Invitation"}
           </p>
 
-          {/* Pearl White monogram circle protected with linear-gradient against Force Dark */}
-          <div
-            style={{
-              backgroundColor: "#FAFBFD",
-              backgroundImage:
-                "linear-gradient(135deg, #FFFFFF 0%, #EEF3FE 55%, #B3C7F9 100%)",
-            }}
-            className="relative my-1.5 p-1.5 rounded-full shadow-luxe"
-          >
-            <div className="monogram-circle w-44 h-44 sm:w-48 sm:h-48 rounded-full border border-[#C9A96E]/80 flex items-center justify-center p-5 shadow-inner">
-              {!monogramFailed ? (
-                <img
-                  src={weddingData.media.monogram}
-                  alt={`${weddingData.couple.groom.shortKh} & ${weddingData.couple.bride.shortKh}`}
-                  onError={() => setMonogramFailed(true)}
-                  className="w-full h-full object-contain select-none"
-                />
-              ) : (
-                <p className="font-kh-display text-lg text-[#1E2E4F]">
-                  {weddingData.couple.groom.shortKh}
-                  <br />
-                  <span className="text-[#8A6B32]">&amp;</span>
-                  <br />
-                  {weddingData.couple.bride.shortKh}
-                </p>
-              )}
-            </div>
-            <span
-              className="pointer-events-none absolute -inset-2 rounded-full border border-dashed border-[#C9A96E]/75"
-              aria-hidden="true"
-            />
-          </div>
-
-          <p className="mt-4 font-en-display text-[1.4rem] sm:text-2xl font-semibold tracking-[0.18em] text-[#1E2E4F]">
-            {weddingData.couple.groom.nameEn}{" "}
-            <span className="text-[#8A6B32] italic font-normal">&amp;</span>{" "}
-            {weddingData.couple.bride.nameEn}
-          </p>
-
-          <p className="mt-1 font-en-display text-sm tracking-[0.26em] text-[#1E2E4F]/85 font-semibold">
-            {dateDisplay}
-          </p>
-
-          <GoldDivider className="max-w-[175px] mx-auto my-4" />
-
-          <p
-            className={`text-xs mb-1.5 text-[#8A6B32] font-semibold ${
-              lang === "kh"
-                ? "font-kh-body"
-                : "font-en-body uppercase tracking-[0.22em]"
-            }`}
-          >
-            {lang === "kh" ? "សូមគោរពអញ្ជើញ" : "Cordially Inviting"}
-          </p>
-
-          <NotchedPlaque variant="light" className="w-full max-w-[330px] mb-6 py-3">
-            <p className="font-kh-body font-semibold text-[#1E2E4F] text-[1.08rem] sm:text-[1.18rem] leading-[1.75] break-words">
-              {guestName}
-            </p>
-          </NotchedPlaque>
-
-          {/* Interactive Champagne Gold Wax Seal Trigger with soft glow ripple on tap */}
-          <div className="relative flex items-center justify-center">
+          {/* Frosted Pearl "S & S" Crest Medallion (gradient-protected for Force Dark) */}
+          <div className="relative flex items-center justify-center my-1">
             {isOpening && (
               <span
-                className="seal-glow-ripple pointer-events-none absolute w-24 h-24 rounded-full"
+                className="seal-glow-ripple pointer-events-none absolute w-36 h-36 rounded-full"
                 aria-hidden="true"
               />
             )}
@@ -407,45 +326,95 @@ export default function WaxSealGate({
             <button
               type="button"
               disabled={isOpening}
-              onClick={handleSealClick}
-              className={`wax-seal-btn relative w-[90px] h-[90px] sm:w-[96px] sm:h-[96px] rounded-full flex flex-col items-center justify-center text-[#1E2E4F] transition-transform duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E2E4F] focus-visible:ring-offset-4 focus-visible:ring-offset-[#EEF3FE] ${
-                isOpening
-                  ? "seal-dissolve cursor-default"
-                  : "animate-seal-pulse hover:scale-105 cursor-pointer"
-              }`}
-              aria-label={
-                lang === "kh"
-                  ? "ចុចលើត្រាមាស ដើម្បីបើកលិខិតអញ្ជើញ"
-                  : "Tap the gold seal to open your invitation"
-              }
+              onClick={handleOpenClick}
+              style={{
+                backgroundColor: "#FAFBFD",
+                backgroundImage:
+                  "linear-gradient(145deg, #FFFFFF 0%, #EEF3FE 55%, #DCE7FC 100%)",
+              }}
+              className="crest-glow-pulse relative w-36 h-36 sm:w-44 sm:h-44 rounded-full p-2 border-2 border-[#FFFFFF] ring-1 ring-[#C9A96E]/80 flex items-center justify-center cursor-pointer transition-transform duration-300 hover:scale-[1.03] active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E2E4F]"
+              aria-label="ចុចដើម្បីបើក / Tap to Open"
             >
+              <div className="monogram-circle w-full h-full rounded-full border border-[#B3C7F9] flex flex-col items-center justify-center px-3 shadow-inner">
+                <span className="font-en-display text-[2.25rem] sm:text-[2.7rem] font-semibold tracking-[0.06em] text-[#1E2E4F] leading-none">
+                  S <span className="italic font-normal text-[#8A6B32]">&amp;</span> S
+                </span>
+                {!monogramFailed ? (
+                  <img
+                    src={weddingData.media.monogram}
+                    alt={`${weddingData.couple.groom.shortKh} & ${weddingData.couple.bride.shortKh}`}
+                    onError={() => setMonogramFailed(true)}
+                    className="w-16 sm:w-20 h-auto mt-1 opacity-85 object-contain select-none"
+                  />
+                ) : (
+                  <span className="font-kh-body text-[11px] font-semibold text-[#1E2E4F]/85 mt-1">
+                    {weddingData.couple.groom.shortKh} &amp; {weddingData.couple.bride.shortKh}
+                  </span>
+                )}
+              </div>
               <span
-                className="absolute inset-[7px] rounded-full border border-[#FAFBFD]/65 pointer-events-none"
+                className="pointer-events-none absolute -inset-2 rounded-full border border-dashed border-[#C9A96E]/70"
                 aria-hidden="true"
               />
-              <span
-                className="absolute inset-[11px] rounded-full border border-[#7A5922]/30 pointer-events-none"
-                aria-hidden="true"
-              />
-              <LotusSealIcon className="w-8 h-8 text-[#1E2E4F] mb-0.5" />
-              <span className="font-en-display text-[11px] tracking-[0.22em] font-bold text-[#1E2E4F] uppercase">
-                Open
-              </span>
             </button>
           </div>
 
-          <p
-            className={`mt-3.5 text-xs sm:text-[0.84rem] text-[#1E2E4F] font-medium max-w-[260px] ${
-              lang === "kh" ? "font-kh-body" : "font-en-body"
-            }`}
-          >
-            {lang === "kh"
-              ? "ចុចលើត្រាមាស ដើម្បីបើកលិខិតអញ្ជើញ"
-              : "Tap the gold seal to open your invitation"}
+          <p className="mt-4 font-en-display text-[1.3rem] sm:text-[1.5rem] font-semibold tracking-[0.18em] text-[#1E2E4F]">
+            {weddingData.couple.groom.nameEn}{" "}
+            <span className="italic font-normal text-[#8A6B32]">&amp;</span>{" "}
+            {weddingData.couple.bride.nameEn}
+          </p>
+          <p className="mt-0.5 font-en-display text-sm tracking-[0.26em] text-[#1E2E4F]/85 font-semibold">
+            {dateDisplay}
           </p>
 
+          <GoldDivider className="max-w-[165px] mx-auto my-4" />
+
+          {/* Decoded ?g= Personalized Guest Plaque */}
+          <div
+            style={{
+              backgroundColor: "#FAFBFD",
+              backgroundImage:
+                "linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(238,243,254,0.95) 100%)",
+            }}
+            className="w-full max-w-[310px] rounded-2xl border border-[#C9A96E]/75 px-4 py-3 mb-5 shadow-soft"
+          >
+            <p
+              className={`text-[11px] text-[#8A6B32] font-semibold mb-0.5 ${
+                lang === "kh"
+                  ? "font-kh-body"
+                  : "font-en-body uppercase tracking-[0.2em]"
+              }`}
+            >
+              {lang === "kh" ? "សូមគោរពអញ្ជើញ" : "Cordially Inviting"}
+            </p>
+            <p className="font-kh-body font-semibold text-[#1E2E4F] text-[1.06rem] sm:text-[1.16rem] leading-[1.7] break-words">
+              {guestName}
+            </p>
+          </div>
+
+          {/* Primary Open Gates CTA Button */}
+          <button
+            type="button"
+            disabled={isOpening}
+            onClick={handleOpenClick}
+            style={{
+              backgroundColor: "#1E2E4F",
+              backgroundImage:
+                "linear-gradient(135deg, #1E2E4F 0%, #2B406C 100%)",
+            }}
+            className="inline-flex flex-col items-center justify-center px-8 py-3 rounded-full border border-[#C9A96E] text-[#FAFBFD] shadow-card transition-transform duration-200 hover:scale-[1.03] active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E2E4F] focus-visible:ring-offset-2 cursor-pointer"
+          >
+            <span className="font-kh-body font-semibold text-sm leading-snug">
+              ចុចដើម្បីបើក
+            </span>
+            <span className="font-en-body text-[11px] tracking-[0.14em] uppercase text-[#B3C7F9]">
+              Tap to Open
+            </span>
+          </button>
+
           <p
-            className={`mt-3 text-[11px] text-[#1E2E4F]/75 ${
+            className={`mt-4 text-[11px] text-[#1E2E4F]/80 font-medium ${
               lang === "kh" ? "font-kh-body" : "font-en-body tracking-wide"
             }`}
           >
@@ -456,13 +425,13 @@ export default function WaxSealGate({
         </div>
       </div>
 
-      {/* Graceful flying butterfly reveal overlay (GPU transform/opacity, zero pointer blocking) */}
+      {/* Delicate 2x blue/gold butterflies sweeping across the open garden path */}
       {isOpening && (
         <div
           className="reveal-butterfly-layer fixed inset-0 z-30 pointer-events-none overflow-hidden flex items-center justify-center"
           aria-hidden="true"
         >
-          <div className="relative translate-y-24 sm:translate-y-28">
+          <div className="relative translate-y-16 sm:translate-y-20">
             {REVEAL_FLOCK.map((bf) => (
               <div
                 key={bf.id}

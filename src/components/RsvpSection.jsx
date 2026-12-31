@@ -3,7 +3,7 @@ import { CheckCircle2, Heart, Loader2, Send, Users } from "lucide-react";
 import { weddingData } from "../data/weddingData";
 import { useReveal } from "../hooks/useReveal";
 import { getGuestName } from "../utils/guest";
-import { SectionHeading } from "./Ornaments";
+import { PastelFloralCorner, SectionHeading } from "./Ornaments";
 
 const GUEST_COUNTS = [
   { value: "1", labelKh: "១ នាក់", labelEn: "1 Guest" },
@@ -128,7 +128,9 @@ export default function RsvpSection({ lang }) {
           lang={lang}
         />
 
-        <div className="mt-5 stationery-card rounded-[26px] p-5 sm:p-7">
+        <div className="mt-5 stationery-card rounded-[26px] p-5 sm:p-7 overflow-hidden">
+          <PastelFloralCorner position="tl" className="w-11 h-11 absolute top-1.5 left-1.5 opacity-75 pointer-events-none" />
+          <PastelFloralCorner position="tr" className="w-11 h-11 absolute top-1.5 right-1.5 opacity-75 pointer-events-none" />
           {submittedData ? (
             <div className="text-center py-3 animate-fade-in">
               <div
@@ -164,9 +166,13 @@ export default function RsvpSection({ lang }) {
               >
                 {submittedData.status === "attend"
                   ? lang === "kh"
-                    ? `យើងខ្ញុំរីករាយនឹងស្វាគមន៍ ${submittedData.guestName} (${
-                        submittedData.guestsCount === "2" ? "២ នាក់" : "១ នាក់"
-                      }) ក្នុងថ្ងៃមង្គលរបស់យើងខ្ញុំ។`
+                    ? (
+                      <>
+                        យើងខ្ញុំរីករាយនឹងស្វាគមន៍ {submittedData.guestName} (
+                        {submittedData.guestsCount === "2" ? "២ នាក់" : "១ នាក់"}) ក្នុងថ្ងៃមង្គលរបស់
+                        <span className="whitespace-nowrap">យើងខ្ញុំ។</span>
+                      </>
+                    )
                     : `We look forward to celebrating with you, ${submittedData.guestName} (${
                         submittedData.guestsCount === "2" ? "2 Guests" : "1 Guest"
                       }).`
