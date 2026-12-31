@@ -199,8 +199,8 @@ export default function GiftSection({ lang, onNotify }) {
         <GoldDivider className="max-w-[165px] mx-auto my-2.5" />
 
         <p
-          className={`text-sm sm:text-[0.95rem] text-[#1E2E4F]/90 max-w-sm mx-auto mb-6 whitespace-pre-line font-medium ${
-            lang === "kh" ? "font-kh-body leading-[1.8]" : "font-en-body"
+          className={`text-[0.84rem] sm:text-[0.95rem] text-[#1E2E4F]/90 max-w-md mx-auto px-4 mb-6 whitespace-pre-line font-medium ${
+            lang === "kh" ? "font-kh-body leading-[1.8]" : "font-en-body leading-relaxed"
           }`}
         >
           {lang === "kh" ? gift.noteKh : gift.noteEn}
@@ -219,9 +219,7 @@ export default function GiftSection({ lang, onNotify }) {
                 className="group relative flex flex-col items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E2E4F] rounded-3xl p-2 cursor-pointer transition-transform duration-300 hover:scale-105 active:scale-95"
                 aria-expanded={revealed}
                 aria-label={
-                  lang === "kh"
-                    ? "ផ្ញើពរជ័យ / ចំណងដៃពីចម្ងាយ"
-                    : "For those unable to attend — view QR details"
+                  lang === "kh" ? "ប្រអប់ចំណងដៃ" : "Gift Box"
                 }
               >
                 <span className="animate-float-slow inline-block drop-shadow-md">
@@ -246,9 +244,7 @@ export default function GiftSection({ lang, onNotify }) {
             >
               <Gift className="w-4 h-4 text-[#8A6B32]" />
               <span>
-                {lang === "kh"
-                  ? "ផ្ញើពរជ័យ / ចំណងដៃពីចម្ងាយ"
-                  : "For Those Unable to Attend"}
+                {lang === "kh" ? "ប្រអប់ចំណងដៃ" : "Gift Box"}
               </span>
             </button>
           </div>
@@ -337,7 +333,7 @@ export default function GiftSection({ lang, onNotify }) {
               }`}
             >
               <ChevronUp className="w-3.5 h-3.5" />
-              <span>{lang === "kh" ? "បិទ" : "Hide QR details"}</span>
+              <span>{lang === "kh" ? "បិទប្រអប់ចំណងដៃ" : "Close Gift Box"}</span>
             </button>
           </div>
         )}
