@@ -7,23 +7,27 @@ import Header from "./components/Header";
 import HeroSection from "./components/HeroSection";
 import FormalInviteSection from "./components/FormalInviteSection";
 import ProgrammeSection from "./components/ProgrammeSection";
-import StorySection from "./components/StorySection";
 import GallerySection from "./components/GallerySection";
 import LotusLanternCanvas from "./components/LotusLanternCanvas";
 import VenueSection from "./components/VenueSection";
+import RsvpSection from "./components/RsvpSection";
 import GiftSection from "./components/GiftSection";
 import ThankYouFooter from "./components/ThankYouFooter";
 import MusicToggle from "./components/MusicToggle";
 
 export default function App() {
   const [lang, setLang] = useState("kh");
-  const [isOpened, setIsOpened] = useState(false);
+  // "closed" -> "opening" (~2.35s graceful butterfly reveal) -> "open" (gate unmounted)
+  const [gateStage, setGateStage] = useState("closed");
   const [isPlaying, setIsPlaying] = useState(false);
   const [toast, setToast] = useState(null);
   const audioRef = useRef(null);
   const toastTimerRef = useRef(null);
+  const gateTimerRef = useRef(null);
 
   const guestName = useMemo(() => getGuestName(lang), [lang]);
+  const isRevealed = gateStage !== "closed";
+  const isFullyOpen = gateStage === "open";
 
   useEffect(() => {
     document.documentElement.lang = lang === "kh" ? "km" : "en";
@@ -39,11 +43,11 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = isOpened ? "" : "hidden";
+    document.body.style.overflow = isFullyOpen ? "" : "hidden";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [isOpened]);
+  }, [isFullyOpen]);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -67,6 +71,7 @@ export default function App() {
   useEffect(() => {
     return () => {
       if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+      if (gateTimerRef.current) window.clearTimeout(gateTimerRef.current);
     };
   }, []);
 
@@ -80,10 +85,14 @@ export default function App() {
 
   /**
    * Gold wax seal click handler:
-   * Calls audio.play() synchronously with zero setTimeout delay so playback
-   * works reliably on iOS Safari, Android Chrome, Telegram, and Messenger.
+   * - Guards against double-taps while the reveal plays.
+   * - Calls audio.play() synchronously (zero setTimeout) so mobile browsers
+   *   and Telegram/Messenger WebViews start bgm.mp3 reliably.
+   * - Schedules unmounting of WaxSealGate after the slow butterfly reveal.
    */
   const handleOpenInvitation = () => {
+    if (gateStage !== "closed") return;
+
     const audio = audioRef.current;
     if (audio) {
       audio.volume = 0.38;
@@ -94,7 +103,19 @@ export default function App() {
           .catch(() => setIsPlaying(false));
       }
     }
-    setIsOpened(true);
+
+    setGateStage("opening");
+
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const durationMs = prefersReduced ? 340 : 2400;
+
+    if (gateTimerRef.current) window.clearTimeout(gateTimerRef.current);
+    gateTimerRef.current = window.setTimeout(() => {
+      setGateStage("open");
+      gateTimerRef.current = null;
+    }, durationMs);
   };
 
   const handleToggleMusic = () => {
@@ -132,42 +153,44 @@ export default function App() {
         playsInline
       />
 
-      {/* Split-curtain double-door opening cover */}
-      <WaxSealGate
-        isOpen={isOpened}
-        lang={lang}
-        onToggleLang={setLang}
-        guestName={guestName}
-        onOpen={handleOpenInvitation}
-      />
+      {/* Opening seal gate — unmounts cleanly once the butterfly reveal completes */}
+      {!isFullyOpen && (
+        <WaxSealGate
+          stage={gateStage}
+          lang={lang}
+          onToggleLang={setLang}
+          guestName={guestName}
+          onOpen={handleOpenInvitation}
+        />
+      )}
 
-      {/* Viewport-anchored ambient botanical vines, lower corner sprays & drifting petals */}
-      <AmbientLayer active={isOpened} />
+      {/* Subtle ambient fine-line butterflies in outer margins */}
+      <AmbientLayer active={isFullyOpen} />
 
       {/* Centered framed editorial column on desktop, full-bleed on mobile */}
       <div className="column-shell relative z-10 w-full max-w-[760px] mx-auto shadow-[0_0_60px_rgba(30,46,79,0.14)] md:border-x md:border-[#C9A96E]/40">
-        <Header lang={lang} onToggleLang={setLang} visible={isOpened} />
+        <Header lang={lang} onToggleLang={setLang} visible={isRevealed} />
 
-        <main aria-hidden={!isOpened}>
+        <main aria-hidden={!isRevealed}>
           <HeroSection lang={lang} />
           <FormalInviteSection lang={lang} guestName={guestName} />
           <ProgrammeSection lang={lang} />
-          <StorySection lang={lang} />
           <GallerySection lang={lang} />
           <LotusLanternCanvas lang={lang} />
           <VenueSection lang={lang} onNotify={showToast} />
+          <RsvpSection lang={lang} />
           <GiftSection lang={lang} onNotify={showToast} />
         </main>
 
-        <ThankYouFooter lang={lang} onNotify={showToast} ariaHidden={!isOpened} />
+        <ThankYouFooter lang={lang} onNotify={showToast} ariaHidden={!isRevealed} />
       </div>
 
-      {/* Floating bottom-right play / mute toggle */}
+      {/* Compact circular bottom-right play / mute toggle */}
       <MusicToggle
         isPlaying={isPlaying}
         onToggle={handleToggleMusic}
         lang={lang}
-        visible={isOpened}
+        visible={isRevealed}
       />
 
       {/* Toast Notification */}

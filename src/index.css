@@ -217,19 +217,13 @@
 }
 
 /* -------------------------------------------------------------------------- */
-/* Split-Curtain Double-Door Light-Mode Entrance Gate                         */
+/* Graceful Butterfly Reveal Opening Gate (~2.2s unhurried dissolve)          */
 /* -------------------------------------------------------------------------- */
 .split-gate {
   position: fixed;
   inset: 0;
   z-index: 50;
   overflow: hidden;
-  transition: visibility 1.05s ease;
-}
-
-.split-gate.is-opened {
-  visibility: hidden;
-  pointer-events: none;
 }
 
 .gate-door {
@@ -238,8 +232,8 @@
   bottom: 0;
   width: 50.5%;
   transition:
-    transform 1.05s cubic-bezier(0.7, 0.02, 0.22, 1),
-    opacity 0.9s ease;
+    transform 1.75s cubic-bezier(0.32, 0.04, 0.18, 1) 0.38s,
+    opacity 1.65s ease-out 0.4s;
   will-change: transform, opacity;
 }
 
@@ -265,50 +259,157 @@
   box-shadow: inset 14px 0 32px rgba(30, 46, 79, 0.08);
 }
 
-.split-gate.is-opened .gate-door-left {
-  transform: translate3d(-102%, 0, 0);
-  opacity: 0.94;
+.split-gate.is-opening .gate-door-left {
+  transform: translate3d(-16%, 0, 0);
+  opacity: 0;
 }
 
-.split-gate.is-opened .gate-door-right {
-  transform: translate3d(102%, 0, 0);
-  opacity: 0.94;
+.split-gate.is-opening .gate-door-right {
+  transform: translate3d(16%, 0, 0);
+  opacity: 0;
 }
 
 .gate-content {
   transition:
-    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.32s,
+    transform 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.32s;
+  will-change: opacity, transform;
 }
 
-.split-gate.is-opened .gate-content {
+.split-gate.is-opening .gate-content {
   opacity: 0;
-  transform: scale(0.95);
+  transform: scale(0.975);
   pointer-events: none;
 }
 
-/* -------------------------------------------------------------------------- */
-/* Ambient Floating Periwinkle Petals & Champagne Gold Bokeh Motes            */
-/* -------------------------------------------------------------------------- */
-@keyframes petalDrift {
+@keyframes sealDissolve {
   0% {
-    transform: translate3d(0, -10vh, 0) rotate(0deg) scale(0.9);
-    opacity: 0;
+    transform: scale(1);
+    opacity: 1;
   }
-  12% {
-    opacity: var(--petal-opacity, 0.5);
-  }
-  50% {
-    transform: translate3d(var(--drift-x, 28px), 48vh, 0) rotate(145deg) scale(1);
-    opacity: var(--petal-opacity, 0.5);
-  }
-  88% {
-    opacity: var(--petal-opacity, 0.5);
+  45% {
+    transform: scale(0.9);
+    opacity: 0.72;
   }
   100% {
-    transform: translate3d(calc(var(--drift-x, 28px) * -0.5), 108vh, 0) rotate(310deg) scale(0.82);
+    transform: scale(0.68);
     opacity: 0;
   }
+}
+
+@keyframes sealGlowRipple {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.85;
+    box-shadow: 0 0 0 0 rgba(201, 169, 110, 0.65), 0 0 28px rgba(201, 169, 110, 0.55);
+  }
+  100% {
+    transform: scale(2.85);
+    opacity: 0;
+    box-shadow: 0 0 0 18px rgba(201, 169, 110, 0), 0 0 40px rgba(179, 199, 249, 0);
+  }
+}
+
+@keyframes revealButterflyFlight {
+  0% {
+    transform: translate3d(var(--sx, 0px), var(--sy, 0px), 0) scale(var(--s0, 0.4)) rotate(var(--r0, 0deg));
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.95;
+  }
+  58% {
+    transform: translate3d(var(--mx, 20px), var(--my, -110px), 0) scale(var(--s1, 0.95)) rotate(var(--r1, 8deg));
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate3d(var(--ex, 90px), var(--ey, -280px), 0) scale(var(--s2, 0.85)) rotate(var(--r2, 12deg));
+    opacity: 0;
+  }
+}
+
+.seal-dissolve {
+  animation: sealDissolve 0.82s cubic-bezier(0.32, 0, 0.2, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.seal-glow-ripple {
+  border: 1.5px solid rgba(201, 169, 110, 0.85);
+  background-image: radial-gradient(circle, rgba(201, 169, 110, 0.32) 0%, rgba(201, 169, 110, 0) 70%);
+  animation: sealGlowRipple 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.reveal-butterfly {
+  opacity: 0;
+  animation-name: revealButterflyFlight;
+  animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
+  animation-fill-mode: forwards;
+  will-change: transform, opacity;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Ambient Fine-Line Flying Butterflies (replaces falling leaves)             */
+/* -------------------------------------------------------------------------- */
+@keyframes butterflyDriftA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-3deg);
+    opacity: var(--bf-opacity, 0.55);
+  }
+  33% {
+    transform: translate3d(var(--bf-dx, 10px), var(--bf-dy, -24px), 0) rotate(4deg);
+    opacity: calc(var(--bf-opacity, 0.55) + 0.14);
+  }
+  66% {
+    transform: translate3d(calc(var(--bf-dx, 10px) * -0.35), calc(var(--bf-dy, -24px) * 0.45), 0) rotate(-5deg);
+    opacity: calc(var(--bf-opacity, 0.55) * 0.85);
+  }
+}
+
+@keyframes butterflyDriftB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(3deg);
+    opacity: var(--bf-opacity, 0.55);
+  }
+  40% {
+    transform: translate3d(var(--bf-dx, -10px), var(--bf-dy, -24px), 0) rotate(-4deg);
+    opacity: calc(var(--bf-opacity, 0.55) + 0.14);
+  }
+  72% {
+    transform: translate3d(calc(var(--bf-dx, -10px) * -0.35), calc(var(--bf-dy, -24px) * 0.5), 0) rotate(4deg);
+    opacity: calc(var(--bf-opacity, 0.55) * 0.85);
+  }
+}
+
+@keyframes wingFlap {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.64);
+  }
+}
+
+.butterfly-drift-a {
+  animation-name: butterflyDriftA;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.butterfly-drift-b {
+  animation-name: butterflyDriftB;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.wing-flap {
+  animation: wingFlap 2.6s ease-in-out infinite;
+  will-change: transform;
 }
 
 @keyframes moteFloat {
@@ -329,22 +430,86 @@
   }
 }
 
-.ambient-petal {
-  position: absolute;
-  top: -6vh;
-  border-radius: 65% 25% 70% 30% / 55% 65% 35% 45%;
-  animation-name: petalDrift;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  will-change: transform, opacity;
-}
-
 .ambient-mote {
   position: absolute;
   border-radius: 9999px;
   animation-name: moteFloat;
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Animated Cambodian SVG Landscapes (transform & opacity ONLY)               */
+/* -------------------------------------------------------------------------- */
+@keyframes seamlessSlideLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes palmFrondSway {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2.6deg);
+  }
+}
+
+@keyframes goldTwinkle {
+  0%,
+  100% {
+    opacity: 0.14;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.12);
+  }
+}
+
+.mist-drift-slow {
+  animation: seamlessSlideLeft 32s linear infinite;
+  will-change: transform;
+}
+
+.mist-drift-slower {
+  animation: seamlessSlideLeft 44s linear infinite reverse;
+  will-change: transform;
+}
+
+.cloud-drift-slow {
+  animation: seamlessSlideLeft 38s linear infinite;
+  will-change: transform;
+}
+
+.wave-roll-slow {
+  animation: seamlessSlideLeft 28s linear infinite;
+  will-change: transform;
+}
+
+.wave-roll-mid {
+  animation: seamlessSlideLeft 22s linear infinite reverse;
+  will-change: transform;
+}
+
+.wave-roll-front {
+  animation: seamlessSlideLeft 18s linear infinite;
+  will-change: transform;
+}
+
+.palm-frond-sway {
+  animation: palmFrondSway 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+.gold-twinkle {
+  animation: goldTwinkle 4.2s ease-in-out infinite;
   will-change: transform, opacity;
 }
 
@@ -409,8 +574,18 @@
   .reveal.is-visible .stagger-1,
   .reveal.is-visible .stagger-2,
   .reveal.is-visible .stagger-3,
-  .ambient-petal,
+  .butterfly-drift-a,
+  .butterfly-drift-b,
+  .wing-flap,
   .ambient-mote,
+  .mist-drift-slow,
+  .mist-drift-slower,
+  .cloud-drift-slow,
+  .wave-roll-slow,
+  .wave-roll-mid,
+  .wave-roll-front,
+  .palm-frond-sway,
+  .gold-twinkle,
   .animate-float-slow,
   .animate-sway-slow,
   .animate-sway-reverse,
@@ -425,13 +600,29 @@
   }
 
   .gate-door {
-    transition: opacity 0.3s ease;
+    transition: opacity 0.3s ease !important;
     transform: none !important;
   }
 
-  .split-gate.is-opened .gate-door-left,
-  .split-gate.is-opened .gate-door-right {
+  .gate-content {
+    transition: opacity 0.3s ease !important;
     transform: none !important;
+  }
+
+  .split-gate.is-opening .gate-door-left,
+  .split-gate.is-opening .gate-door-right,
+  .split-gate.is-opening .gate-content {
+    transform: none !important;
+    opacity: 0;
+  }
+
+  .reveal-butterfly-layer,
+  .seal-glow-ripple {
+    display: none !important;
+  }
+
+  .seal-dissolve {
+    animation: none !important;
     opacity: 0;
   }
 }

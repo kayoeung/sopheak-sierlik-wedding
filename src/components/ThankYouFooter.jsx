@@ -4,6 +4,7 @@ import { weddingData } from "../data/weddingData";
 import { useReveal } from "../hooks/useReveal";
 import { copyTextSafely, getCleanBaseUrl } from "../utils/share";
 import { ButterflyMotif, GoldDivider, SectionHeading } from "./Ornaments";
+import { KohRongShorelineBackdrop } from "./CambodianLandscapes";
 
 export default function ThankYouFooter({ lang, onNotify, ariaHidden = false }) {
   const [ref, visible] = useReveal();
@@ -69,7 +70,7 @@ export default function ThankYouFooter({ lang, onNotify, ariaHidden = false }) {
     <footer
       id="thank-you"
       aria-hidden={ariaHidden}
-      className="paper-periwinkle text-[#1E2E4F] pt-4 pb-16 sm:pb-20 relative overflow-hidden"
+      className="paper-periwinkle text-[#1E2E4F] pt-4 pb-28 sm:pb-32 relative overflow-hidden"
     >
       {/* Crisp 1px gold/navy hairline rule */}
       <div className="max-w-xl mx-auto px-6 mb-7" aria-hidden="true">
@@ -217,6 +218,9 @@ export default function ThankYouFooter({ lang, onNotify, ariaHidden = false }) {
           </p>
         </div>
       </div>
+
+      {/* 3. Animated Koh Rong beach shoreline: rolling waves, swaying palms & gold shimmers */}
+      <KohRongShorelineBackdrop className="absolute inset-x-0 bottom-0 h-40 sm:h-48 z-0" />
     </footer>
   );
 }

@@ -186,8 +186,8 @@ export default function ProgrammeSection({ lang }) {
         </div>
       </div>
 
-      {/* Lace transition into Pearl White Story section */}
-      <ScallopedLaceDivider fill="#FAFBFD" laceColor="#C9A96E" />
+      {/* Lace transition directly into Ice Mist Gallery section */}
+      <ScallopedLaceDivider fill="#EEF3FE" laceColor="#C9A96E" />
     </section>
   );
 }

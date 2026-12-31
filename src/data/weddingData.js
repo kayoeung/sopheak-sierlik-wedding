@@ -169,7 +169,7 @@ export const weddingData = {
   ],
 
   story: {
-    enabled: true,
+    enabled: false,
     milestones: [
       {
         year: "First Chapter",
@@ -213,15 +213,24 @@ export const weddingData = {
     ],
   },
 
+  rsvp: {
+    enabled: true,
+    scriptUrl:
+      "https://script.google.com/macros/s/AKfycbyp1ATmgMFjRfBpLh8HpHZQWi68My5WqRqTKIVaompLBkuFWPWiRTpTRlAOvbSrfNYTHw/exec",
+    titleKh: "តើអ្នកអាចចូលរួមបានទេ?",
+    titleEn: "Will You Join Us?",
+    subtitleKh: "សូមជម្រាបជូនការឆ្លើយតបរបស់លោកអ្នក ដើម្បីងាយស្រួលក្នុងការរៀបចំ។",
+    subtitleEn: "Kindly RSVP so we can prepare a warm welcome for you.",
+  },
+
   gift: {
     enabled: true,
     titleKh: "ចំណងដៃ",
-    titleEn: "Wedding Gift",
-    noteKh: "សម្រាប់មិត្តភក្តិដែលមិនអាចអញ្ជើញចូលរួមផ្ទាល់ សូមអរគុណទុកជាមុនចំពោះទឹកចិត្ត និងពរជ័យ។",
-    noteEn: "For friends unable to join in person in Koh Kong, thank you warmly for your wishes and blessings.",
+    titleEn: "Wishes & Blessings",
+    noteKh: "វត្តមានរបស់លោកអ្នកជាចំណងដៃ\nដ៏ពិសេសសម្រាប់យើងខ្ញុំ!",
+    noteEn: "Your presence is the most special gift to us!",
     qrCodes: [
-      // TODO: Update image extension if your ABA QR file is .jpg instead of .png
-      { bank: "ABA Bank (KHQR)", accountName: "KHIM SOPHEAK", image: "./images/khqr-aba.png" },
+      { label: "SierlikSopheak", image: "./images/khqr-aba.png" },
     ],
   },
 

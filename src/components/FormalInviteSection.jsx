@@ -8,6 +8,7 @@ import {
   HeartLineConnector,
   NotchedPlaque,
 } from "./Ornaments";
+import { AngkorTempleBackdrop } from "./CambodianLandscapes";
 
 export default function FormalInviteSection({ lang, guestName }) {
   const [ref, visible] = useReveal();
@@ -17,11 +18,16 @@ export default function FormalInviteSection({ lang, guestName }) {
   return (
     <section
       id="invitation"
-      className="py-8 sm:py-11 paper-pearl relative overflow-hidden"
+      className="pt-28 pb-8 sm:pt-32 sm:pb-11 paper-pearl relative overflow-hidden"
     >
+      {/* 2. Fine-line Angkor-inspired lotus-tower silhouette crowning the Formal Invite */}
+      <AngkorTempleBackdrop className="absolute inset-x-0 top-2 h-36 sm:h-44 z-0" />
+
       <div
         ref={ref}
-        className={`max-w-2xl mx-auto px-4 reveal ${visible ? "is-visible" : ""}`}
+        className={`relative z-10 max-w-2xl mx-auto px-4 reveal ${
+          visible ? "is-visible" : ""
+        }`}
       >
         <div className="stationery-card rounded-[26px] px-4 py-6 sm:px-8 sm:py-9 text-center relative overflow-hidden">
           <CornerFlourish position="tl" className="w-10 h-10 absolute top-3 left-3 opacity-85" />

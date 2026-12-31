@@ -8,6 +8,7 @@ import {
   HangingVineGarland,
   ScallopedLaceDivider,
 } from "./Ornaments";
+import { CambodianMountainsBackdrop } from "./CambodianLandscapes";
 import CountdownSection from "./CountdownSection";
 
 export default function HeroSection({ lang }) {
@@ -21,7 +22,7 @@ export default function HeroSection({ lang }) {
   return (
     <section
       id="hero"
-      className="relative overflow-hidden hero-backdrop text-[#1E2E4F] pt-14 sm:pt-20"
+      className="relative overflow-hidden hero-backdrop text-[#1E2E4F] pt-12 sm:pt-16"
     >
       {/* Subtle bright periwinkle radial wash behind portrait */}
       <div
@@ -86,16 +87,17 @@ export default function HeroSection({ lang }) {
         </div>
 
         {/* Scalloped Arched / Oval Portrait Bezel with overlapping hanging floral vine */}
-        <div className="relative max-w-[390px] sm:max-w-[430px] mx-auto pt-3">
+        <div className="relative max-w-[360px] sm:max-w-[420px] mx-auto pt-2">
           <HangingVineGarland className="w-[82%] mx-auto h-12 sm:h-16 absolute -top-2 left-1/2 -translate-x-1/2 z-20 pointer-events-none opacity-85 drop-shadow-sm" />
 
           <div className="hero-bezel">
-            <div className="overflow-hidden rounded-t-[999px] rounded-b-[24px] bg-[#EEF3FE] aspect-[4/3.6] sm:aspect-[16/11]">
+            <div className="overflow-hidden rounded-t-[999px] rounded-b-[24px] bg-[#EEF3FE] aspect-[4/3.1] sm:aspect-[16/10.5]">
               <img
                 src={media.heroPhoto}
                 alt={`${couple.groom.fullNameEn} & ${couple.bride.fullNameEn}`}
+                loading="eager"
+                decoding="async"
                 className="w-full h-full object-cover object-[56%_60%] transition-transform duration-1000 hover:scale-[1.03]"
-                fetchPriority="high"
               />
             </div>
           </div>
@@ -180,8 +182,13 @@ export default function HeroSection({ lang }) {
         </div>
       </div>
 
+      {/* 1. Animated Cambodian misty mountains across lower hero transition */}
+      <CambodianMountainsBackdrop className="absolute inset-x-0 bottom-3 h-40 sm:h-52 z-0" />
+
       {/* Horizontal scalloped lace trim transitioning cleanly into Pearl White body */}
-      <ScallopedLaceDivider fill="#FAFBFD" laceColor="#B3C7F9" />
+      <div className="relative z-10">
+        <ScallopedLaceDivider fill="#FAFBFD" laceColor="#B3C7F9" />
+      </div>
     </section>
   );
 }

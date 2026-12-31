@@ -3,7 +3,7 @@ import React from "react";
 /**
  * Delicate butterfly line-art motif inspired by the couple's monogram.
  */
-export function ButterflyMotif({ className = "w-8 h-8", color = "#B3C7F9" }) {
+export function ButterflyMotif({ className = "w-8 h-8", color = "#C9A96E" }) {
   return (
     <svg
       viewBox="0 0 64 52"
@@ -12,34 +12,18 @@ export function ButterflyMotif({ className = "w-8 h-8", color = "#B3C7F9" }) {
       className={className}
       aria-hidden="true"
     >
-      <g stroke={color} strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round">
-        <path
-          d="M31 25C25 11 10 6 7 15C5 22 14 28 30 27"
-          fill={color}
-          fillOpacity="0.18"
-        />
-        <path
-          d="M30 28C20 29 12 37 16 43C20 48 28 41 31 32"
-          fill={color}
-          fillOpacity="0.12"
-        />
-        <path
-          d="M33 25C39 11 54 6 57 15C59 22 50 28 34 27"
-          fill={color}
-          fillOpacity="0.18"
-        />
-        <path
-          d="M34 28C44 29 52 37 48 43C44 48 36 41 33 32"
-          fill={color}
-          fillOpacity="0.12"
-        />
-        <path d="M29 24C23 18 17 15 13 15" strokeOpacity="0.55" strokeWidth="0.9" />
-        <path d="M35 24C41 18 47 15 51 15" strokeOpacity="0.55" strokeWidth="0.9" />
-        <path d="M32 19V38" strokeWidth="1.6" />
-        <path d="M32 19C30 13 27 10 24 8.5" strokeWidth="1" />
-        <path d="M32 19C34 13 37 10 40 8.5" strokeWidth="1" />
-        <circle cx="23.5" cy="8.2" r="1.2" fill={color} stroke="none" />
-        <circle cx="40.5" cy="8.2" r="1.2" fill={color} stroke="none" />
+      <g stroke={color} strokeWidth="0.82" strokeLinecap="round" strokeLinejoin="round">
+        {/* Delicate fine-line butterfly wings inspired by reference sheet */}
+        <path d="M31 24C25 11 11 9 10 15C9 21 19 27 31 26" />
+        <path d="M33 24C39 11 53 9 54 15C55 21 45 27 33 26" />
+        <path d="M31 27C22 29 17 37 21 40C25 42 30 36 31 30" />
+        <path d="M33 27C42 29 47 37 43 40C39 42 34 36 33 30" />
+        <path d="M29 24C23 19 18 16 14 15.5" strokeOpacity="0.65" strokeWidth="0.65" />
+        <path d="M35 24C41 19 46 16 50 15.5" strokeOpacity="0.65" strokeWidth="0.65" />
+        <path d="M32 16V35" strokeWidth="1.15" />
+        <path d="M32 16C30 12 28 10 26 9" strokeWidth="0.7" />
+        <path d="M32 16C34 12 36 10 38 9" strokeWidth="0.7" />
+        <circle cx="32" cy="43" r="0.9" fill={color} stroke="none" />
       </g>
     </svg>
   );
