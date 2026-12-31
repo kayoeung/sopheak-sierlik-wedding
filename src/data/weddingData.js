@@ -216,7 +216,7 @@ export const weddingData = {
   rsvp: {
     enabled: true,
     scriptUrl:
-      "https://script.google.com/macros/s/AKfycbyp1ATmgMFjRfBpLh8HpHZQWi68My5WqRqTKIVaompLBkuFWPWiRTpTRlAOvbSrfNYTHw/exec",
+      "https://script.google.com/macros/s/AKfycbzALTq4XhurxhltHjNN0wsO6aZZOz2f2wk0elfyMPkdcwp0vMwWDrn0UwnqpuHs0lc_7w/exec",
     titleKh: "តើអ្នកអាចចូលរួមបានទេ?",
     titleEn: "Will You Join Us?",
     subtitleKh: "សូមជម្រាបជូនការឆ្លើយតបរបស់លោកអ្នក ដើម្បីងាយស្រួលក្នុងការរៀបចំ។",
