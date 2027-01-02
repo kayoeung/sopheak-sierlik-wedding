@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { weddingData } from "./data/weddingData";
+import { OPENING_TIMING } from "./constants/openingTiming";
 import { getGuestName } from "./utils/guest";
 import AmbientLayer from "./components/AmbientLayer";
 import WaxSealGate from "./components/WaxSealGate";
@@ -17,7 +18,7 @@ import MusicToggle from "./components/MusicToggle";
 
 export default function App() {
   const [lang, setLang] = useState("kh");
-  // "closed" -> "opening" (~3.2s 3D frosted gate swing + garden path + butterflies) -> "open" (gate unmounted)
+  // "closed" -> "opening" (~6.2s staged fairytale reveal) -> "open" (gate unmounted)
   const [gateStage, setGateStage] = useState("closed");
   const [isPlaying, setIsPlaying] = useState(false);
   const [toast, setToast] = useState(null);
@@ -109,13 +110,23 @@ export default function App() {
     const prefersReduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const durationMs = prefersReduced ? 340 : 3250;
+    const durationMs = prefersReduced
+      ? OPENING_TIMING.reducedMotionMs
+      : OPENING_TIMING.totalMs;
 
     if (gateTimerRef.current) window.clearTimeout(gateTimerRef.current);
     gateTimerRef.current = window.setTimeout(() => {
       setGateStage("open");
       gateTimerRef.current = null;
     }, durationMs);
+  };
+
+  const handleSkipOpening = () => {
+    if (gateTimerRef.current) {
+      window.clearTimeout(gateTimerRef.current);
+      gateTimerRef.current = null;
+    }
+    setGateStage("open");
   };
 
   const handleToggleMusic = () => {
@@ -161,6 +172,7 @@ export default function App() {
           onToggleLang={setLang}
           guestName={guestName}
           onOpen={handleOpenInvitation}
+          onSkip={handleSkipOpening}
         />
       )}
 

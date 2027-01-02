@@ -217,7 +217,7 @@
 }
 
 /* -------------------------------------------------------------------------- */
-/* Frosted-Glass 3D Double-Gate Reveal (rotateY -> garden-path -> hero fade)  */
+/* Staged 6.2s Fairytale Glass-Gate Reveal (inward rotateY -> glide -> fade)  */
 /* -------------------------------------------------------------------------- */
 .gate-stage {
   position: fixed;
@@ -226,7 +226,7 @@
   overflow: hidden;
   perspective: 1400px;
   perspective-origin: 50% 48%;
-  transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1) 2.2s;
+  transition: opacity var(--t-hero-fade, 1400ms) cubic-bezier(0.22, 1, 0.36, 1) var(--t-hero-fade-delay, 4800ms);
   will-change: opacity;
 }
 
@@ -234,6 +234,7 @@
   opacity: 0;
 }
 
+/* 1.5s -> 4.8s: Smooth forward glide into garden-path.png */
 .gate-backdrop-img {
   position: absolute;
   inset: 0;
@@ -242,17 +243,19 @@
   object-fit: cover;
   object-position: center 48%;
   transform: scale(1);
-  transition: transform 2.65s cubic-bezier(0.22, 0.61, 0.36, 1) 0.12s;
+  transition: transform var(--t-glide, 3300ms) cubic-bezier(0.25, 0.1, 0.25, 1) var(--t-glide-delay, 1500ms);
   will-change: transform;
 }
 
 .gate-stage.is-opening .gate-backdrop-img {
-  transform: scale(1.07);
+  transform: scale(1.18);
 }
 
+/* 0.5s -> 2.5s: Double frosted-glass gates swing slowly INWARD in 3D */
 .gate-doors-wrap {
   position: absolute;
   inset: 0;
+  z-index: 10;
   transform-style: preserve-3d;
   pointer-events: none;
 }
@@ -264,68 +267,109 @@
   width: 50.25%;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  background-color: rgba(238, 243, 254, 0.72);
-  backdrop-filter: blur(11px);
-  -webkit-backdrop-filter: blur(11px);
+  background-color: rgba(238, 243, 254, 0.58);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   transition:
-    transform 1.85s cubic-bezier(0.32, 0.04, 0.16, 1) 0.18s,
-    box-shadow 1.4s ease 0.18s;
-  will-change: transform;
+    transform var(--t-swing, 2000ms) cubic-bezier(0.35, 0.04, 0.2, 1) var(--t-swing-delay, 500ms),
+    opacity 900ms ease calc(var(--t-swing-delay, 500ms) + var(--t-swing, 2000ms) - 350ms);
+  will-change: transform, opacity;
 }
 
 .gate-door-left {
   left: 0;
   transform-origin: left center;
   background-image:
-    radial-gradient(circle at 100% 42%, rgba(250, 251, 253, 0.62), transparent 58%),
-    linear-gradient(135deg, rgba(179, 199, 249, 0.42) 0%, rgba(238, 243, 254, 0.64) 55%, rgba(250, 251, 253, 0.76) 100%);
-  border-right: 1.5px solid rgba(255, 255, 255, 0.9);
-  box-shadow: inset -12px 0 28px rgba(30, 46, 79, 0.08), inset -1px 0 0 rgba(201, 169, 110, 0.55);
+    radial-gradient(circle at 100% 42%, rgba(250, 251, 253, 0.6), transparent 58%),
+    linear-gradient(135deg, rgba(179, 199, 249, 0.36) 0%, rgba(238, 243, 254, 0.52) 55%, rgba(250, 251, 253, 0.68) 100%);
+  border-right: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow: inset -14px 0 32px rgba(30, 46, 79, 0.08), inset -1px 0 0 rgba(201, 169, 110, 0.62);
 }
 
 .gate-door-right {
   right: 0;
   transform-origin: right center;
   background-image:
-    radial-gradient(circle at 0% 42%, rgba(250, 251, 253, 0.62), transparent 58%),
-    linear-gradient(225deg, rgba(179, 199, 249, 0.42) 0%, rgba(238, 243, 254, 0.64) 55%, rgba(250, 251, 253, 0.76) 100%);
-  border-left: 1.5px solid rgba(255, 255, 255, 0.9);
-  box-shadow: inset 12px 0 28px rgba(30, 46, 79, 0.08), inset 1px 0 0 rgba(201, 169, 110, 0.55);
+    radial-gradient(circle at 0% 42%, rgba(250, 251, 253, 0.6), transparent 58%),
+    linear-gradient(225deg, rgba(179, 199, 249, 0.36) 0%, rgba(238, 243, 254, 0.52) 55%, rgba(250, 251, 253, 0.68) 100%);
+  border-left: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow: inset 14px 0 32px rgba(30, 46, 79, 0.08), inset 1px 0 0 rgba(201, 169, 110, 0.62);
 }
 
+/* Positive rotateY on left door & negative rotateY on right door swings INWARD into the garden */
 .gate-stage.is-opening .gate-door-left {
-  transform: rotateY(-108deg);
-  box-shadow: inset -24px 0 42px rgba(30, 46, 79, 0.14);
+  transform: rotateY(108deg);
+  opacity: 0.15;
 }
 
 .gate-stage.is-opening .gate-door-right {
-  transform: rotateY(108deg);
-  box-shadow: inset 24px 0 42px rgba(30, 46, 79, 0.14);
+  transform: rotateY(-108deg);
+  opacity: 0.15;
 }
 
-.gate-content {
+/* Soft glowing vertical halo along the closed center gate seam */
+.gate-seam-halo {
+  position: absolute;
+  top: 6%;
+  bottom: 6%;
+  left: 50%;
+  width: 22px;
+  transform: translateX(-50%);
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 252, 240, 0.55) 45%,
+    rgba(255, 255, 255, 0.9) 50%,
+    rgba(201, 169, 110, 0.45) 55%,
+    transparent 100%
+  );
+  opacity: 0.85;
+  transition: opacity 450ms ease 400ms;
+}
+
+.gate-stage.is-opening .gate-seam-halo {
+  opacity: 0;
+}
+
+/* Outer floral-arch.png border fades softly as the camera glides into the garden */
+.gate-outer-arch {
+  z-index: 20;
   transition:
-    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 1.6s ease 1.4s,
+    transform 2.4s cubic-bezier(0.25, 0.1, 0.25, 1) 1.2s;
   will-change: opacity, transform;
 }
 
-.gate-stage.is-opening .gate-content {
+.gate-stage.is-opening .gate-outer-arch {
+  opacity: 0.18;
+  transform: scale(1.1);
+}
+
+/* 0.0s -> 0.5s: Cover text, guest badge, toggle, and button fade out cleanly */
+.gate-fade-part {
+  transition:
+    opacity var(--t-text-fade, 500ms) cubic-bezier(0.22, 1, 0.36, 1),
+    transform var(--t-text-fade, 500ms) cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.gate-fade-part.is-fading {
   opacity: 0;
-  transform: scale(0.95);
+  transform: translateY(-6px) scale(0.97);
   pointer-events: none;
 }
 
+/* Pre-tap alive animations */
 @keyframes crestGlowPulse {
   0%,
   100% {
     box-shadow:
-      0 14px 36px -12px rgba(30, 46, 79, 0.28),
-      0 0 0 0 rgba(179, 199, 249, 0.55);
+      0 14px 36px -12px rgba(30, 46, 79, 0.24),
+      0 0 0 0 rgba(201, 169, 110, 0.48);
   }
   50% {
     box-shadow:
-      0 16px 40px -12px rgba(30, 46, 79, 0.28),
+      0 18px 44px -10px rgba(30, 46, 79, 0.28),
       0 0 0 12px rgba(179, 199, 249, 0);
   }
 }
@@ -334,50 +378,184 @@
   animation: crestGlowPulse 3s ease-in-out infinite;
 }
 
-@keyframes sealGlowRipple {
-  0% {
-    transform: scale(0.72);
-    opacity: 0.85;
-    box-shadow: 0 0 0 0 rgba(201, 169, 110, 0.6), 0 0 28px rgba(179, 199, 249, 0.65);
-  }
+@keyframes openPillPulse {
+  0%,
   100% {
-    transform: scale(3);
-    opacity: 0;
-    box-shadow: 0 0 0 18px rgba(201, 169, 110, 0), 0 0 44px rgba(179, 199, 249, 0);
+    box-shadow:
+      0 12px 28px -10px rgba(30, 46, 79, 0.36),
+      0 0 0 0 rgba(201, 169, 110, 0.5);
+  }
+  50% {
+    box-shadow:
+      0 14px 32px -10px rgba(30, 46, 79, 0.42),
+      0 0 0 9px rgba(201, 169, 110, 0);
   }
 }
 
-@keyframes revealButterflyFlight {
+.open-pill-pulse {
+  animation: openPillPulse 2.6s ease-in-out infinite;
+}
+
+@keyframes lanternGlow {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.08);
+  }
+}
+
+.lantern-glow {
+  animation: lanternGlow 3.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes coverSparkle {
+  0%,
+  100% {
+    opacity: 0.16;
+    transform: translate3d(0, 0, 0) scale(0.8);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate3d(0, -10px, 0) scale(1.2);
+  }
+}
+
+.cover-sparkle {
+  animation: coverSparkle 4.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* 0.0s -> 0.5s: S & S crest glows brighter, then fades cleanly */
+@keyframes crestGlowExit {
   0% {
-    transform: translate3d(var(--sx, 0px), var(--sy, 0px), 0) scale(var(--s0, 0.4)) rotate(var(--r0, 0deg));
+    transform: scale(1);
+    opacity: 1;
+    box-shadow: 0 0 20px rgba(255, 252, 235, 0.55), 0 0 0 0 rgba(201, 169, 110, 0.5);
+  }
+  45% {
+    transform: scale(1.08);
+    opacity: 1;
+    box-shadow: 0 0 42px rgba(255, 250, 224, 0.98), 0 0 18px 8px rgba(201, 169, 110, 0.55);
+  }
+  100% {
+    transform: scale(0.92);
+    opacity: 0;
+    box-shadow: 0 0 60px rgba(179, 199, 249, 0);
+  }
+}
+
+.crest-glow-exit {
+  animation: crestGlowExit 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes crestBrightBurst {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.9;
+    background-image: radial-gradient(circle, rgba(255, 252, 230, 0.72) 0%, rgba(201, 169, 110, 0.25) 45%, transparent 72%);
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+    background-image: radial-gradient(circle, rgba(255, 252, 230, 0.15) 0%, rgba(179, 199, 249, 0) 70%);
+  }
+}
+
+.crest-bright-burst {
+  animation: crestBrightBurst 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Garden glide floating sparkles */
+@keyframes glideSparkle {
+  0% {
+    transform: translate3d(0, 12px, 0) scale(0.6);
     opacity: 0;
   }
-  18% {
-    opacity: 0.96;
+  25% {
+    opacity: 0.9;
   }
-  60% {
-    transform: translate3d(var(--mx, 20px), var(--my, -110px), 0) scale(var(--s1, 0.95)) rotate(var(--r1, 8deg));
+  70% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(0, -48px, 0) scale(1.25);
+    opacity: 0;
+  }
+}
+
+.glide-sparkle {
+  opacity: 0;
+  animation-name: glideSparkle;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: forwards;
+  will-change: transform, opacity;
+}
+
+/* Staggered wave of detailed blue butterflies (2.6s -> 5.4s) */
+@keyframes waveWingFlap {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.45);
+  }
+}
+
+.wave-wing-flap {
+  animation: waveWingFlap 0.9s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes waveButterflySweep {
+  0% {
+    transform: translate3d(var(--sx, 0), var(--sy, 0), 0) rotate(var(--r0, 0deg)) scale(0.5);
+    opacity: 0;
+  }
+  16% {
+    opacity: 0.95;
+  }
+  55% {
+    transform: translate3d(var(--mx, 0), var(--my, 0), 0) rotate(var(--r1, 0deg)) scale(1.05);
     opacity: 0.92;
   }
   100% {
-    transform: translate3d(var(--ex, 90px), var(--ey, -280px), 0) scale(var(--s2, 0.85)) rotate(var(--r2, 12deg));
+    transform: translate3d(var(--ex, 0), var(--ey, 0), 0) rotate(var(--r2, 0deg)) scale(0.88);
     opacity: 0;
   }
 }
 
-.seal-glow-ripple {
-  border: 1.5px solid rgba(201, 169, 110, 0.82);
-  background-image: radial-gradient(circle, rgba(250, 251, 253, 0.55) 0%, rgba(179, 199, 249, 0) 70%);
-  animation: sealGlowRipple 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  will-change: transform, opacity;
-}
-
-.reveal-butterfly {
+.wave-butterfly {
   opacity: 0;
-  animation-name: revealButterflyFlight;
+  animation-name: waveButterflySweep;
   animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
   animation-fill-mode: forwards;
   will-change: transform, opacity;
+}
+
+@keyframes skipBtnEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px);
+    pointer-events: none;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+}
+
+.skip-btn-enter {
+  opacity: 0;
+  animation: skipBtnEnter 350ms ease-out var(--t-text-fade, 500ms) forwards;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -633,26 +811,37 @@
 
   .gate-stage {
     transition: opacity 0.3s ease !important;
+    transition-delay: 0ms !important;
   }
 
   .gate-door,
   .gate-backdrop-img,
-  .gate-content {
+  .gate-outer-arch,
+  .gate-fade-part {
     transition: opacity 0.25s ease !important;
+    transition-delay: 0ms !important;
     transform: none !important;
   }
 
   .gate-stage.is-opening .gate-door-left,
   .gate-stage.is-opening .gate-door-right,
   .gate-stage.is-opening .gate-backdrop-img,
-  .gate-stage.is-opening .gate-content {
+  .gate-stage.is-opening .gate-outer-arch {
     transform: none !important;
   }
 
   .crest-glow-pulse,
-  .reveal-butterfly-layer,
-  .seal-glow-ripple {
+  .open-pill-pulse,
+  .lantern-glow,
+  .cover-sparkle,
+  .crest-glow-exit,
+  .wave-wing-flap {
     animation: none !important;
+  }
+
+  .crest-bright-burst,
+  .glide-sparkles-layer,
+  .reveal-butterfly-layer {
     display: none !important;
   }
 }

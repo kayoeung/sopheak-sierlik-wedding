@@ -409,7 +409,7 @@ export default function RsvpSection({ lang }) {
                       ? "កំពុងផ្ញើ..."
                       : "Sending..."
                     : lang === "kh"
-                    ? "ផ្ញើការឆ្លើយតប"
+                    ? "បញ្ជូនការឆ្លើយតប"
                     : "Submit RSVP"}
                 </span>
               </button>

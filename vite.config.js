@@ -7,7 +7,7 @@ export default defineConfig({
   plugins: [react()],
   server: {
     watch: {
-      ignored: ["**/raw-assets/**"],
+      ignored: ["**/raw-assets/**", "**/public/audio/**"],
     },
   },
   build: {
